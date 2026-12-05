@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 export default function SummerTrainingForm() {
   const [formData, setFormData] = useState({
@@ -14,6 +15,16 @@ export default function SummerTrainingForm() {
   });
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -48,6 +59,12 @@ export default function SummerTrainingForm() {
       return;
     }
 
+    if (!turnstileToken) {
+      setToast({ type: "error", text: "Please complete the security verification before submitting." });
+      setLoading(false);
+      return;
+    }
+
     const apiData = {
       name: formData.name,
       email: formData.email,
@@ -55,7 +72,8 @@ export default function SummerTrainingForm() {
       college: formData.college,
       mode: formData.mode,
       course: formData.course,
-      message: formData.message
+      message: formData.message,
+      turnstileToken
     };
 
     try {
@@ -75,6 +93,8 @@ export default function SummerTrainingForm() {
       setToast({ type: "error", text: "Network error. Please check your connection and try again." });
     } finally {
       setLoading(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -201,6 +221,15 @@ export default function SummerTrainingForm() {
             placeholder="Type your message here..."
             disabled={loading}
             className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm resize-none transition-all"
+          />
+        </div>
+
+        <div className="flex justify-center">
+          <TurnstileWidget
+            onVerify={handleTurnstileVerify}
+            onExpire={handleTurnstileExpire}
+            onError={handleTurnstileExpire}
+            resetKey={turnstileResetKey}
           />
         </div>
 

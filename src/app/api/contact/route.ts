@@ -3,16 +3,30 @@ import { sendEmail, getAdminContactEmailHtml, getContactAutoReplyHtml } from '@/
 import { revalidatePath } from 'next/cache';
 import ContactQuery from '@/models/ContactQuery';
 import axios from 'axios';
+import { extractClientIp, verifyTurnstileToken } from '@/lib/turnstile';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { name, email, phone, subject, message } = body;
+    const turnstileToken = body.turnstileToken ?? body['cf-turnstile-response'];
 
     // Basic validation
     if (!name || !email || !message || !subject || !phone) {
       return NextResponse.json(
         { error: 'All fields are required.' },
+        { status: 400 }
+      );
+    }
+
+    // Verify Cloudflare Turnstile token before saving or sending emails
+    const verification = await verifyTurnstileToken(
+      turnstileToken,
+      extractClientIp(request.headers)
+    );
+    if (!verification.success) {
+      return NextResponse.json(
+        { error: verification.error || 'Security verification failed.' },
         { status: 400 }
       );
     }

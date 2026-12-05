@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 const data = [{
   country: "India",
@@ -71,6 +72,16 @@ export default function ContactFormSection() {
   });
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -79,13 +90,18 @@ export default function ContactFormSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setToast({ type: "error", text: "Please complete the security verification before submitting." });
+      return;
+    }
+
     setLoading(true);
     setToast(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, turnstileToken }),
       });
       const data = await res.json();
       if (res.ok) {
@@ -98,6 +114,8 @@ export default function ContactFormSection() {
       setToast({ type: "error", text: "Network error. Please check your connection and try again." });
     } finally {
       setLoading(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -279,6 +297,13 @@ export default function ContactFormSection() {
                   className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm resize-none disabled:opacity-60"
                 />
               </div>
+
+              <TurnstileWidget
+                onVerify={handleTurnstileVerify}
+                onExpire={handleTurnstileExpire}
+                onError={handleTurnstileExpire}
+                resetKey={turnstileResetKey}
+              />
 
               <div>
                 <button

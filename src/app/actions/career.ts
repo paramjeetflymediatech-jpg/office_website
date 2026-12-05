@@ -54,6 +54,8 @@ export async function deleteCareer(id: number) {
 
 // Job Application Submission Handling
 import { Application } from '@/models';
+import { extractClientIp, verifyTurnstileToken } from '@/lib/turnstile';
+import { headers } from 'next/headers';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -64,8 +66,23 @@ export async function applyToJob(formData: FormData) {
   const position = formData.get('position') as string;
   const message = formData.get('message') as string || '';
   const resumeFile = formData.get('resume') as File | null;
+  const turnstileToken =
+    (formData.get('turnstileToken') as string | null) ??
+    (formData.get('cf-turnstile-response') as string | null);
 
   try {
+    const headersList = await headers();
+    const verification = await verifyTurnstileToken(
+      turnstileToken,
+      extractClientIp(headersList)
+    );
+    if (!verification.success) {
+      return {
+        success: false,
+        error: verification.error || 'Security verification failed.',
+      };
+    }
+
     // Proactively sync database table
     await Application.sync();
 

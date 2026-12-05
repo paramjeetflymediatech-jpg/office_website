@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import { 
   Mail, 
   Phone, 
@@ -29,6 +30,17 @@ export default function RequestFreeQuote() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -38,15 +50,52 @@ export default function RequestFreeQuote() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setErrorMessage("Please complete the security verification before submitting.");
+      return;
+    }
+
     setIsSubmitting(true);
-    
-    // Simulate high-fidelity network API response
-    setTimeout(() => {
+    setErrorMessage(null);
+
+    const formattedMessage = [
+      formState.company ? `Company: ${formState.company}` : null,
+      formState.website ? `Website: ${formState.website}` : null,
+      `Estimated Budget: ${formState.budget}`,
+      `Required Service: ${formState.service}`,
+      `\nProject Details:\n${formState.details}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          phone: formState.phone,
+          subject: `Free Quote Request - ${formState.service}`,
+          message: formattedMessage,
+          turnstileToken,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setIsSuccess(true);
+      } else {
+        setErrorMessage(data.error || "Failed to submit quote request. Please try again.");
+      }
+    } catch {
+      setErrorMessage("Network error. Please check your connection and try again.");
+    } finally {
       setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 1500);
+      setTurnstileToken("");
+      setTurnstileResetKey((prev) => prev + 1);
+    }
   };
 
   const servicesList = [
@@ -257,6 +306,22 @@ export default function RequestFreeQuote() {
                     Your personal and project details are encrypted and securely protected under standard NDAs.
                   </p>
                 </div>
+
+                <TurnstileWidget
+                  onVerify={handleTurnstileVerify}
+                  onExpire={handleTurnstileExpire}
+                  onError={handleTurnstileExpire}
+                  resetKey={turnstileResetKey}
+                />
+
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+                  >
+                    {errorMessage}
+                  </div>
+                )}
 
                 {/* Submit button */}
                 <div className="pt-2">

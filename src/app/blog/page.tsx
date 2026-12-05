@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Eye, ChevronRight, BookOpen } from "lucide-react";
 import { getBlogs } from "@/app/actions/blog";
+import SidebarContactForm from "@/components/SidebarContactForm";
 
 export default function BlogPage() {
   const [blogPosts, setBlogPosts] = useState<any[]>([]);
@@ -44,53 +45,7 @@ export default function BlogPage() {
           
           {/* Sidebar Form - 4 columns on desktop (Appears LAST on mobile) */}
           <div className="lg:col-span-4 order-2 lg:order-1">
-            <div className="bg-[#FA7E09] p-8 rounded-xl shadow-sm border border-gray-100 lg:sticky top-32">
-              <h2 className="text-2xl font-bold text-white mb-6" style={{ fontFamily: '"Playfair Display", sans-serif' }}>Contact Us</h2>
-              
-              <form className="space-y-4">
-                <div className="space-y-4">
-                  <div>
-                    <input 
-                      type="text" 
-                      placeholder="Enter your name" 
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff9900]/50 focus:border-[#ff9900] transition-all placeholder:text-black"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email" 
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff9900]/50 focus:border-[#ff9900] transition-all placeholder:text-black"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <input 
-                      type="tel" 
-                      placeholder="Enter your phone number" 
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff9900]/50 focus:border-[#ff9900] transition-all placeholder:text-black"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <textarea 
-                      placeholder="Type your message here..." 
-                      rows={5}
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff9900]/50 focus:border-[#ff9900] transition-all resize-none placeholder:text-black"
-                      required
-                    ></textarea>
-                  </div>
-                </div>
-                
-                <button 
-                  type="submit" 
-                  className="w-full bg-black text-white font-bold py-4 rounded-lg hover:bg-white hover:text-black transition-colors uppercase tracking-wide mt-2 cursor-pointer"
-                >
-                  Submit
-                </button>
-              </form>
-            </div>
+            <SidebarContactForm variant="orange" subject="Blog Inquiry" />
           </div>
 
           {/* Main Blog Posts Content - 8 columns on desktop (Appears FIRST on mobile) */}

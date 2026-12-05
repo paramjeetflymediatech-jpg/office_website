@@ -2,6 +2,8 @@
 
 import { ContactQuery } from '@/models';
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
+import { extractClientIp, verifyTurnstileToken } from '@/lib/turnstile';
 
 export async function getContactQueries() {
   try {
@@ -19,8 +21,23 @@ export async function submitContactForm(formData: FormData) {
   const phone = formData.get('phone') as string;
   const message = formData.get('message') as string;
   const subject = formData.get('subject') as string;
+  const turnstileToken =
+    (formData.get('turnstileToken') as string | null) ??
+    (formData.get('cf-turnstile-response') as string | null);
 
   try {
+    const headersList = await headers();
+    const verification = await verifyTurnstileToken(
+      turnstileToken,
+      extractClientIp(headersList)
+    );
+    if (!verification.success) {
+      return {
+        success: false,
+        error: verification.error || 'Security verification failed.',
+      };
+    }
+
     await ContactQuery.create({ name, email, phone, subject, message });
     revalidatePath('/admin/contact');
     return { success: true };

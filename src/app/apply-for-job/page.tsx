@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { getCareers, applyToJob } from '@/app/actions/career';
+import TurnstileWidget from '@/components/TurnstileWidget';
 import { 
   User, 
   Mail, 
@@ -32,6 +33,16 @@ export default function ApplyForJobPage() {
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken('');
+  }, []);
 
   useEffect(() => {
     async function loadPositions() {
@@ -83,6 +94,11 @@ export default function ApplyForJobPage() {
       return;
     }
 
+    if (!turnstileToken) {
+      showNotification('error', 'Please complete the security verification before submitting.');
+      return;
+    }
+
     setIsSubmitting(true);
     
     const formData = new FormData();
@@ -92,16 +108,24 @@ export default function ApplyForJobPage() {
     formData.append('position', position);
     formData.append('message', message);
     formData.append('resume', resumeFile);
+    formData.append('turnstileToken', turnstileToken);
 
-    const result = await applyToJob(formData);
+    try {
+      const result = await applyToJob(formData);
 
-    if (result.success) {
-      setIsSubmitted(true);
-      showNotification('success', 'Your application was submitted successfully!');
-    } else {
-      showNotification('error', result.error || 'Failed to submit application.');
+      if (result.success) {
+        setIsSubmitted(true);
+        showNotification('success', 'Your application was submitted successfully!');
+      } else {
+        showNotification('error', result.error || 'Failed to submit application.');
+      }
+    } catch {
+      showNotification('error', 'Failed to submit application. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+      setTurnstileToken('');
+      setTurnstileResetKey((prev) => prev + 1);
     }
-    setIsSubmitting(false);
   };
 
   const defaultFallbacks = [
@@ -329,6 +353,14 @@ export default function ApplyForJobPage() {
                 ></textarea>
               </div>
             </div>
+
+            {/* Cloudflare Turnstile */}
+            <TurnstileWidget
+              onVerify={handleTurnstileVerify}
+              onExpire={handleTurnstileExpire}
+              onError={handleTurnstileExpire}
+              resetKey={turnstileResetKey}
+            />
 
             {/* Submit Button */}
             <button

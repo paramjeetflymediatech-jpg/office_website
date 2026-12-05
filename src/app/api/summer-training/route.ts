@@ -2,15 +2,29 @@ import { NextResponse } from 'next/server';
 import { sendEmail, getAdminSummerTrainingHtml, getSummerTrainingAutoReplyHtml } from '@/lib/email';
 import { revalidatePath } from 'next/cache';
 import ContactQuery from '@/models/ContactQuery';
+import { extractClientIp, verifyTurnstileToken } from '@/lib/turnstile';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { name, email, phone, college, mode, course, message } = body;
+    const turnstileToken = body.turnstileToken ?? body['cf-turnstile-response'];
 
     if (!name || !email || !phone || !mode || !course) {
       return NextResponse.json(
         { error: 'Required fields are missing.' },
+        { status: 400 }
+      );
+    }
+
+    // Verify Cloudflare Turnstile token before saving or sending emails
+    const verification = await verifyTurnstileToken(
+      turnstileToken,
+      extractClientIp(request.headers)
+    );
+    if (!verification.success) {
+      return NextResponse.json(
+        { error: verification.error || 'Security verification failed.' },
         { status: 400 }
       );
     }

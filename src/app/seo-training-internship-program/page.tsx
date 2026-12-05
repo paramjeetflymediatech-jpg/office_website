@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import TurnstileWidget from "@/components/TurnstileWidget";
 import { 
   Video, 
   MousePointerClick, 
@@ -23,16 +24,58 @@ const ContactFormWithMap = () => {
     phone: "",
     message: ""
   });
+  const [loading, setLoading] = React.useState(false);
+  const [status, setStatus] = React.useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [turnstileToken, setTurnstileToken] = React.useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = React.useState(0);
+
+  const handleTurnstileVerify = React.useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = React.useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Thank you for getting in touch with us! We will contact you shortly.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
+    if (!turnstileToken) {
+      setStatus({ type: "error", text: "Please complete the security verification before submitting." });
+      return;
+    }
+
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          subject: "SEO Training & Internship Program",
+          turnstileToken,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setStatus({ type: "success", text: data.message || "Thank you for getting in touch with us! We will contact you shortly." });
+        setFormData({ name: "", email: "", phone: "", message: "" });
+      } else {
+        setStatus({ type: "error", text: data.error || "Something went wrong. Please try again." });
+      }
+    } catch {
+      setStatus({ type: "error", text: "Network error. Please check your connection and try again." });
+    } finally {
+      setLoading(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((prev) => prev + 1);
+    }
   };
 
   return (
@@ -91,6 +134,20 @@ const ContactFormWithMap = () => {
               <h2 className="text-3xl font-extrabold text-black mb-8 tracking-tight leading-none">
                 Get In Touch With Us
               </h2>
+
+              {status && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mb-6 rounded-lg px-4 py-3 text-sm font-semibold border ${
+                    status.type === "success"
+                      ? "bg-green-50 border-green-300 text-green-800"
+                      : "bg-red-50 border-red-300 text-red-800"
+                  }`}
+                >
+                  {status.text}
+                </div>
+              )}
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -101,8 +158,9 @@ const ContactFormWithMap = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Enter your name"
+                      disabled={loading}
                       required
-                      className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm"
+                      className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm disabled:opacity-60"
                     />
                   </div>
                   <div className="w-full">
@@ -112,8 +170,9 @@ const ContactFormWithMap = () => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Enter your email"
+                      disabled={loading}
                       required
-                      className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm"
+                      className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -125,8 +184,9 @@ const ContactFormWithMap = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="Enter your phone number"
+                    disabled={loading}
                     required
-                    className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm"
+                    className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm disabled:opacity-60"
                   />
                 </div>
 
@@ -136,18 +196,27 @@ const ContactFormWithMap = () => {
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    placeholder="Type you message here..."
+                    placeholder="Type your message here..."
+                    disabled={loading}
                     required
-                    className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm resize-none"
+                    className="w-full bg-white border border-gray-300 rounded-none px-4 py-3.5 text-gray-950 placeholder-gray-500 font-medium focus:outline-none focus:ring-1 focus:ring-black text-xs sm:text-sm resize-none disabled:opacity-60"
                   />
                 </div>
+
+                <TurnstileWidget
+                  onVerify={handleTurnstileVerify}
+                  onExpire={handleTurnstileExpire}
+                  onError={handleTurnstileExpire}
+                  resetKey={turnstileResetKey}
+                />
 
                 <div>
                   <button
                     type="submit"
-                    className="bg-black text-white hover:bg-[#FA7E09] hover:text-white transition-all duration-300 font-bold px-10 py-3.5 rounded-full text-sm sm:text-base shadow-md"
+                    disabled={loading}
+                    className="bg-black text-white hover:bg-[#FA7E09] hover:text-white transition-all duration-300 font-bold px-10 py-3.5 rounded-full text-sm sm:text-base shadow-md disabled:opacity-60"
                   >
-                    Submit
+                    {loading ? "Submitting..." : "Submit"}
                   </button>
                 </div>
               </form>

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import { MapPin, Phone, Mail, Send, CheckCircle, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
+import TurnstileWidget from "@/components/TurnstileWidget";
 
 interface ContactSectionProps {
   className?: string;
@@ -43,6 +44,16 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
     message: string;
   }>({ type: "idle", message: "" });
   const [errors, setErrors] = useState<string[]>([]);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken("");
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -66,6 +77,11 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
       return;
     }
 
+    if (!turnstileToken) {
+      setStatus({ type: "error", message: "Please complete the security verification before sending." });
+      return;
+    }
+
     setStatus({ type: "loading", message: "Sending your message..." });
 
     try {
@@ -74,7 +90,7 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, turnstileToken }),
       });
 
       const data = await response.json();
@@ -94,6 +110,9 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
       }
     } catch (error) {
       setStatus({ type: "error", message: "An unexpected error occurred. Please try again later." });
+    } finally {
+      setTurnstileToken("");
+      setTurnstileResetKey((prev) => prev + 1);
     }
   };
 
@@ -241,15 +260,27 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
                   ></textarea>
                 </div>
 
+                <TurnstileWidget
+                  onVerify={handleTurnstileVerify}
+                  onExpire={handleTurnstileExpire}
+                  onError={handleTurnstileExpire}
+                  resetKey={turnstileResetKey}
+                />
+
                 {status.message && (
-                  <div className={`p-4 rounded-xl text-sm font-bold ${status.type === 'success' ? 'bg-green-100 text-green-700' :
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`p-4 rounded-xl text-sm font-bold ${status.type === 'success' ? 'bg-green-100 text-green-700' :
                       status.type === 'error' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
-                    }`}>
+                    }`}
+                  >
                     {status.message}
                   </div>
                 )}
 
                 <button
+                  type="submit"
                   disabled={status.type === 'loading'}
                   className="w-full bg-[#ff9900] text-black font-black py-5 rounded-xl tracking-widest hover:bg-black hover:text-white transition-all duration-300 shadow-xl shadow-[#ff9900]/20 flex items-center justify-center gap-3 disabled:opacity-50"
                 >
