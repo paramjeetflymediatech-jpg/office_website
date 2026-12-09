@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { PageSEO, Blog } from '@/models';
+import { MOBILE_APPS_CATALOG } from '@/data/mobileApps';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/canada/contact-us',
     '/australia/about-us',
     '/australia/blog',
-    '/australia/contact-us'
+    '/australia/contact-us',
+    '/mobile-apps-development',
+    ...MOBILE_APPS_CATALOG.map((app) => `/mobile-apps-development/${app.slug}`)
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];

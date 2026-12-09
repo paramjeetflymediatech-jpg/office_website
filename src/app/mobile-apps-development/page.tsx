@@ -1,5 +1,6 @@
 import ServicePage from "@/components/ServicePage";
 import MobileAppsSection from "@/components/MobileAppsSection";
+import MobileAppCategoriesSection from "@/components/MobileAppCategoriesSection";
 import ContactFormSection from "@/components/ContactFormSection";
 
 export default function MobileAppsDevelopment() {
@@ -16,6 +17,7 @@ export default function MobileAppsDevelopment() {
   return (
     <ServicePage {...data}>
       <MobileAppsSection />
+      <MobileAppCategoriesSection />
       <ContactFormSection />
     </ServicePage>
   );

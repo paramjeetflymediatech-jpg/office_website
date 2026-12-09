@@ -91,10 +91,13 @@ export default function MobileAppsSection() {
               </div>
 
               <div className="pt-4">
-                <button className="bg-black text-white px-10 py-5 font-black uppercase tracking-tighter rounded-sm hover:bg-[#ff9900] hover:text-black transition-all shadow-2xl flex items-center gap-3 group active:scale-95 duration-200">
+                <a
+                  href="#app-categories"
+                  className="inline-flex bg-black text-white px-10 py-5 font-black uppercase tracking-tighter rounded-sm hover:bg-[#ff9900] hover:text-black transition-all shadow-2xl items-center gap-3 group active:scale-95 duration-200 w-fit"
+                >
                   Build Your App
                   <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
