@@ -17,15 +17,6 @@ interface ServicePageProps {
 }
 
 export default function ServicePage({ title, h1, paragraphs, mainContent, images, folderName, children, bgClass = "bg-white", showHero = false }: ServicePageProps) {
-  // Convert remote image URLs to local paths based on the folder name
-  // Handle both provided names and the default image_N.png pattern
-  const localImages = images.map((img, index) => {
-    if (img && img.trim() !== "") {
-      return `/scrap/Archive/${folderName}/assets/images/${img}`;
-    }
-    return `/scrap/Archive/${folderName}/assets/images/image_${index}.png`;
-  });
-
   return (
     <main className={`min-h-screen ${bgClass} font-sans`}>
       {/* Semantic H1 Hero Banner (enabled for pages without their own H1) */}

@@ -356,6 +356,7 @@ const ConcludingSection = () => {
         {/* Embedded Iframe Map */}
         <div className="relative h-96 w-full max-w-7xl mx-auto overflow-hidden border border-gray-200 shadow-2xl rounded-2xl">
           <iframe
+            title="Flymedia Technology Location Map"
             src="https://maps.google.com/maps?q=FlyMedia%20Technology%20-%20Best%20Website%20Designing%20and%20Digital%20Marketing%20Company%20In%20Ludhiana&t=m&z=16&output=embed&iwloc=near"
             width="100%"
             height="100%"

@@ -94,6 +94,8 @@ export default function ContactUs() {
               >
                 <div className="h-[250px] relative overflow-hidden">
                   <iframe
+                    title={`${office.country} - ${office.city} Office Map`}
+                    loading="lazy"
                     src={office.mapUrl}
                     className="w-full h-full border-0"
                   ></iframe>

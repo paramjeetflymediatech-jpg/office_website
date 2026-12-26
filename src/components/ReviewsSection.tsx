@@ -128,7 +128,7 @@ const ReviewCard = ({ review }: { review: ReviewType }) => {
           </button>
         </div>
 
-        <p className="text-gray-400 font-bold text-center text-[10px] sm:text-xs uppercase tracking-tighter mt-auto">{review.date}</p>
+        <p className="text-gray-600 font-bold text-center text-[11px] sm:text-xs uppercase tracking-tighter mt-auto">{review.date}</p>
         
         {/* Speech Bubble Tail */}
         <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[15px] border-t-white"></div>
@@ -143,7 +143,7 @@ const ReviewCard = ({ review }: { review: ReviewType }) => {
             className="w-8 h-8 rounded-full object-cover border border-gray-100 shadow-sm"
           />
         ) : (
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff9900] to-yellow-500 text-white font-black text-xs flex items-center justify-center uppercase shadow-md select-none">
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff9900] to-yellow-500 text-black font-black text-xs flex items-center justify-center uppercase shadow-md select-none">
             {review.author.charAt(0)}
           </div>
         )}

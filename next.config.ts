@@ -15,11 +15,13 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
+    optimizePackageImports: ['lucide-react', 'framer-motion', 'react-icons'],
     serverActions: {
       bodySizeLimit: '50mb',
     },
     proxyClientMaxBodySize: 50 * 1024 * 1024, // 50MB in bytes
   },
+  poweredByHeader: false,
   trailingSlash: true,
   async headers() {
     return [
@@ -41,6 +43,21 @@ const nextConfig: NextConfig = {
           {
             key: 'X-Frame-Options',
             value: 'SAMEORIGIN',
+          },
+        ],
+      },
+      {
+        source: '/((?!admin|api|_next).*)',
+        missing: [
+          {
+            type: 'header',
+            key: 'rsc',
+          },
+        ],
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600',
           },
         ],
       },

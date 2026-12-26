@@ -4,9 +4,9 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 const SCREENSHOTS = [
-  "/image_70.png",
-  "/image_69.png",
-  "/image_71.png"
+  "/image_70.webp",
+  "/image_69.webp",
+  "/image_71.webp"
 ];
 
 export default function SEOMonitor() {
@@ -23,14 +23,14 @@ export default function SEOMonitor() {
     <div className="relative w-full aspect-[4/3]">
       {/* Monitor Frame */}
       <Image
-        src="/image_68.png"
+        src="/image_68.webp"
         alt="Desktop Monitor"
         fill
         className="object-contain"
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
-        priority
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+        loading="lazy"
       />
-      {/* Screenshot inside Monitor with Transition - z-20 for visibility */}
+      {/* Screenshot inside Monitor with Transition */}
       <div className="absolute top-[6.5%] left-[5%] w-[90%] h-[68%] overflow-hidden rounded-t-sm z-20">
         {SCREENSHOTS.map((src, index) => (
           <div
@@ -44,8 +44,8 @@ export default function SEOMonitor() {
               alt={`SEO Website Preview ${index + 1}`}
               fill
               className="object-cover object-top"
-              sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 700px"
-              priority={index === 0}
+              sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 550px"
+              loading="lazy"
             />
           </div>
         ))}

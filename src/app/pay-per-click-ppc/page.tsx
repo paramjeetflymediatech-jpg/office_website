@@ -49,7 +49,7 @@ const PPCHeroSection = () => (
           <div className="relative w-full aspect-[1/1] max-w-lg mx-auto p-4 ">
             <div className="relative w-full h-full overflow-hidden rounded-2xl">
               <Image
-                src="/scrap/Archive/flymediatech.com__pay-per-click-ppc/assets/images/image_33.png"
+                src="/images/services/ppc/image_33.png"
                 alt="Flymedia Google AdWords Specialist"
                 fill
                 className="object-cover"
@@ -87,7 +87,7 @@ const PPCExplanationSection = () => (
         <div className="w-full lg:w-1/2">
           <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden ">
             <Image
-              src="/scrap/Archive/flymediatech.com__pay-per-click-ppc/assets/images/image_34.png"
+              src="/images/services/ppc/image_34.png"
               alt="How Pay Per Click Works"
               fill
               className="object-cover"
@@ -116,7 +116,7 @@ const PPCWhyChooseUsSection = () => {
         <div className="flex flex-col items-center space-y-12">
           <div className="relative w-64 h-36">
             <Image
-              src="/scrap/Archive/flymediatech.com__pay-per-click-ppc/assets/images/image_35.png"
+              src="/images/services/ppc/image_35.png"
               alt="Google Partner Premier 2024"
               fill
               className="object-contain"
@@ -153,7 +153,7 @@ const PPCWhyChooseUsSection = () => {
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full aspect-[4/3] max-w-md">
               <Image
-                src="/scrap/Archive/flymediatech.com__pay-per-click-ppc/assets/images/image_36.png"
+                src="/images/services/ppc/image_36.png"
                 alt="Recommendation Illustration"
                 fill
                 className="object-contain"
@@ -263,7 +263,7 @@ const PPCSpecialistSection = () => {
           <div className="w-full lg:w-1/2">
             <div className="relative w-full aspect-[1/1] max-w-lg mx-auto">
               <Image
-                src="/scrap/Archive/flymediatech.com__pay-per-click-ppc/assets/images/image_37.png"
+                src="/images/services/ppc/image_37.png"
                 alt="Google Adwords Company in Ludhiana"
                 fill
                 className="object-contain"

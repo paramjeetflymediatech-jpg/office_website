@@ -189,25 +189,29 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
                 <div className='flex justify-center'><p className='text-white text-5xl font-semibold'>Get In Touch With Us</p></div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-black tracking-widest text-white ml-1">Your Name</label>
+                    <label htmlFor="section-name" className="text-sm font-black tracking-widest text-white ml-1">Your Name</label>
                     <input
+                      id="section-name"
                       type="text"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Enter your name"
+                      required
                       className={`w-full px-6 py-4 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-all font-semibold text-black ${errors.includes('name') ? 'border-red-500 ring-2 ring-red-100' : 'border-gray-100 focus:ring-[#ff9900]'
                         }`}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-black tracking-widest text-white ml-1">Email Address</label>
+                    <label htmlFor="section-email" className="text-sm font-black tracking-widest text-white ml-1">Email Address</label>
                     <input
+                      id="section-email"
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Enter your email"
+                      required
                       className={`w-full px-6 py-4 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-all font-semibold text-black ${errors.includes('email') ? 'border-red-500 ring-2 ring-red-100' : 'border-gray-100 focus:ring-[#ff9900]'
                         }`}
                     />
@@ -216,24 +220,27 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-black tracking-widest text-white ml-1">Phone Number</label>
+                    <label htmlFor="section-phone" className="text-sm font-black tracking-widest text-white ml-1">Phone Number</label>
                     <input
+                      id="section-phone"
                       type="tel"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Enter phone number"
+                      required
                       className={`w-full px-6 py-4 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-all font-semibold text-black ${errors.includes('phone') ? 'border-red-500 ring-2 ring-red-100' : 'border-gray-100 focus:ring-[#ff9900]'
                         }`}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-black  tracking-widest text-white ml-1">Select Your Enquiry Subject</label>
+                    <label htmlFor="section-subject" className="text-sm font-black  tracking-widest text-white ml-1">Select Your Enquiry Subject</label>
                     <select
+                      id="section-subject"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-
+                      required
                       className={`w-full px-6 py-4 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-all font-semibold text-black appearance-none ${errors.includes('subject') ? 'border-red-500 ring-2 ring-red-100' : 'border-gray-100 focus:ring-[#ff9900]'
                         }`}
                     >
@@ -247,13 +254,14 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-black  tracking-widest text-white ml-1">Message</label>
+                  <label htmlFor="section-message" className="text-sm font-black  tracking-widest text-white ml-1">Message</label>
                   <textarea
+                    id="section-message"
                     rows={5}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-
+                    required
                     placeholder="Tell us about your project..."
                     className={`w-full px-6 py-4 bg-white border rounded-xl focus:outline-none focus:ring-2 transition-all font-semibold text-black resize-none ${errors.includes('message') ? 'border-red-500 ring-2 ring-red-100' : 'border-gray-100 focus:ring-[#ff9900]'
                       }`}

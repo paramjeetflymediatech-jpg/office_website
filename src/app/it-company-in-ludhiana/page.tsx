@@ -25,7 +25,7 @@ const ITHeroSection = () => (
         <div className="w-full lg:w-1/2">
           <div className="relative w-full aspect-[4/3] max-w-lg mx-auto">
             <Image 
-              src="/scrap/Archive/flymediatech.com__it-company-in-ludhiana/assets/images/bestr-it-300x250.png" 
+              src="/images/services/bestr-it-300x250.png" 
               alt="IT Company In Ludhiana" 
               fill 
               className="object-contain"

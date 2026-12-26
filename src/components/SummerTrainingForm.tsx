@@ -122,8 +122,9 @@ export default function SummerTrainingForm() {
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">Full Name *</label>
+            <label htmlFor="st-name" className="block text-sm font-bold text-gray-700 mb-2">Full Name *</label>
             <input
+              id="st-name"
               type="text"
               name="name"
               value={formData.name}
@@ -135,8 +136,9 @@ export default function SummerTrainingForm() {
             />
           </div>
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">Email Address *</label>
+            <label htmlFor="st-email" className="block text-sm font-bold text-gray-700 mb-2">Email Address *</label>
             <input
+              id="st-email"
               type="email"
               name="email"
               value={formData.email}
@@ -151,8 +153,9 @@ export default function SummerTrainingForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">Phone Number *</label>
+            <label htmlFor="st-phone" className="block text-sm font-bold text-gray-700 mb-2">Phone Number *</label>
             <input
+              id="st-phone"
               type="tel"
               name="phone"
               value={formData.phone}
@@ -164,8 +167,9 @@ export default function SummerTrainingForm() {
             />
           </div>
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">College/University Name</label>
+            <label htmlFor="st-college" className="block text-sm font-bold text-gray-700 mb-2">College/University Name</label>
             <input
+              id="st-college"
               type="text"
               name="college"
               value={formData.college}
@@ -179,8 +183,9 @@ export default function SummerTrainingForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">Training Mode *</label>
+            <label htmlFor="st-mode" className="block text-sm font-bold text-gray-700 mb-2">Training Mode *</label>
             <select
+              id="st-mode"
               name="mode"
               value={formData.mode}
               onChange={handleChange}
@@ -193,8 +198,9 @@ export default function SummerTrainingForm() {
             </select>
           </div>
           <div className="w-full">
-            <label className="block text-sm font-bold text-gray-700 mb-2">Course Interested In *</label>
+            <label htmlFor="st-course" className="block text-sm font-bold text-gray-700 mb-2">Course Interested In *</label>
             <select
+              id="st-course"
               name="course"
               value={formData.course}
               onChange={handleChange}
@@ -212,8 +218,9 @@ export default function SummerTrainingForm() {
         </div>
 
         <div className="w-full">
-          <label className="block text-sm font-bold text-gray-700 mb-2">Any Queries / Additional Details</label>
+          <label htmlFor="st-message" className="block text-sm font-bold text-gray-700 mb-2">Any Queries / Additional Details</label>
           <textarea
+            id="st-message"
             name="message"
             value={formData.message}
             onChange={handleChange}

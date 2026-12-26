@@ -226,7 +226,6 @@ export default function Header() {
                   sizes="(max-width: 768px) 160px, 224px"
                   className="object-contain"
                   priority
-                  unoptimized={true}
                 />
               </div>
             </Link>
@@ -274,7 +273,7 @@ export default function Header() {
                           setIsClickTriggered(false);
                         }
                       }}
-                      className={`flex items-center gap-1 text-[14px] font-normal tracking-tight transition-all duration-300 relative py-4 ${(isActive || activeMenu === link.name) ? "text-[#ff9900]" : "text-black hover:text-[#ff9900]"
+                      className={`flex items-center gap-1 text-[14px] font-medium tracking-tight transition-all duration-300 relative py-4 ${(isActive || activeMenu === link.name) ? "text-[#B45309]" : "text-black hover:text-[#B45309]"
                         }`}
                     >
                       {link.name}

@@ -19,10 +19,10 @@ export default function IndustriesSection() {
     <section
       className="relative py-16 md:py-16 overflow-hidden bg-[#854105]"
     >
-      {/* Fixed Background Layer */}
+      {/* Background Pattern Layer */}
       <div
-        className="absolute inset-0 opacity-15 pointer-events-none bg-fixed bg-center bg-no-repeat bg-cover invert grayscale"
-        style={{ backgroundImage: "url('/image copy.png')" }}
+        className="absolute inset-0 opacity-15 pointer-events-none bg-center bg-no-repeat bg-cover invert grayscale"
+        style={{ backgroundImage: "url('/industries-pattern.webp')" }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white">

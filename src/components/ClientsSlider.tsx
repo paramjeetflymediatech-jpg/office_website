@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 
 const CLIENTS = [
@@ -14,29 +14,6 @@ const CLIENTS = [
 ];
 
 export default function ClientsSlider() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer) return;
-
-    let animationId: number;
-    let scrollPos = 0;
-
-    const scroll = () => {
-      scrollPos += 0.8; // Adjust speed here
-      if (scrollPos >= scrollContainer.scrollWidth / 2) {
-        scrollPos = 0;
-      }
-      scrollContainer.scrollLeft = scrollPos;
-      animationId = requestAnimationFrame(scroll);
-    };
-
-    animationId = requestAnimationFrame(scroll);
-
-    return () => cancelAnimationFrame(animationId);
-  }, []);
-
   return (
     <section className="bg-[#f1f1f1] py-16 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
@@ -47,27 +24,27 @@ export default function ClientsSlider() {
         </div>
       </div>
 
-      {/* Mobile Automated Slider */}
-      <div 
-        ref={scrollRef}
-        className="flex md:hidden overflow-hidden border-t border-b border-gray-100 whitespace-nowrap"
-      >
-        {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((img, index) => (
-          <div
-            key={`${img}-${index}`}
-            className="border-r border-gray-100 h-32 flex items-center justify-center p-8 min-w-[200px] shrink-0"
-          >
-            <div className="relative w-full h-full ">
-              <Image
-                src={`/images/clients/${img}`}
-                alt="Client Logo"
-                fill
-                sizes="200px"
-                className="object-contain"
-              />
+      {/* Mobile Pure-CSS Marquee Slider (zero JS main-thread loop) */}
+      <div className="flex md:hidden overflow-hidden border-t border-b border-gray-100">
+        <div className="flex animate-client-marquee whitespace-nowrap">
+          {[...CLIENTS, ...CLIENTS].map((img, index) => (
+            <div
+              key={`${img}-${index}`}
+              className="border-r border-gray-100 h-32 flex items-center justify-center p-8 min-w-[200px] shrink-0"
+            >
+              <div className="relative w-full h-full">
+                <Image
+                  src={`/images/clients/${img}`}
+                  alt={img.replace(/\.[a-z]+$/i, "").replace(/-/g, " ")}
+                  fill
+                  sizes="160px"
+                  loading="lazy"
+                  className="object-contain"
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Desktop & Tablet Grid View */}
@@ -75,14 +52,15 @@ export default function ClientsSlider() {
         {CLIENTS.map((img, index) => (
           <div
             key={index}
-            className="border-b border-r border-gray-200 h-40 flex items-center justify-center p-8  transition-colors group"
+            className="border-b border-r border-gray-200 h-40 flex items-center justify-center p-8 transition-colors group"
           >
             <div className="relative w-full h-full">
               <Image
                 src={`/images/clients/${img}`}
-                alt="Client Logo"
+                alt={img.replace(/\.[a-z]+$/i, "").replace(/-/g, " ")}
                 fill
-                sizes="25vw"
+                sizes="(max-width: 1200px) 25vw, 240px"
+                loading="lazy"
                 className="object-contain"
               />
             </div>

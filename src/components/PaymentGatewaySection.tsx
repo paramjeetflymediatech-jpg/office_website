@@ -46,14 +46,14 @@ export default function PaymentGatewaySection() {
   ];
 
   const offerLogos = [
-    { name: "Citi", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/citi.png" },
-    { name: "NETbilling", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/net.png" },
-    { name: "PayDollar", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/dollar.png" },
-    { name: "MasterCard", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/master.png" },
-    { name: "PayPal", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/paypal.png" },
-    { name: "2Checkout", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/2check-1.png" },
-    { name: "CCAvenue", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/CCAvenue.png" },
-    { name: "EBS", src: "/scrap/Archive/flymediatech.com__our-services_payment-gateway-integration/assets/images/ebs.png" }
+    { name: "Citi", src: "/images/services/gateways/citi.png" },
+    { name: "NETbilling", src: "/images/services/gateways/net.png" },
+    { name: "PayDollar", src: "/images/services/gateways/dollar.png" },
+    { name: "MasterCard", src: "/images/services/gateways/master.png" },
+    { name: "PayPal", src: "/images/services/gateways/paypal.png" },
+    { name: "2Checkout", src: "/images/services/gateways/2check-1.png" },
+    { name: "CCAvenue", src: "/images/services/gateways/CCAvenue.png" },
+    { name: "EBS", src: "/images/services/gateways/ebs.png" }
   ];
 
   return (

@@ -132,7 +132,7 @@ const PhpFrameworksSection = () => {
           {frameworks.map((f, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.2 }} viewport={{ once: true }} className=" p-10 rounded-2xl  hover:shadow-2xl transition-all group flex flex-col items-center text-center space-y-6">
               <div className="relative w-32 h-32 rounded-full overflow-hidden border-4 border-[#F1F1F1] group-hover:border-[#ff9900] transition-colors duration-500">
-                <Image src={`/scrap/Archive/flymediatech.com__our-services_web-development/assets/images/${f.image}`} alt={f.title} fill className="object-cover" />
+                <Image src={`/images/services/web-development/${f.image}`} alt={f.title} fill className="object-cover" />
               </div>
               <div className="space-y-4">
                 <h3 className="text-xl font-bold text-black tracking-wide group-hover:text-[#ff9900] transition-colors">{f.title}</h3>
@@ -167,7 +167,7 @@ const PhpOpenSourceSection = () => {
           {platforms.map((p, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }} viewport={{ once: true }} className=" p-8 rounded-2xl border border-gray-100 hover:border-[#ff9900] transition-all group flex flex-col items-center text-center space-y-6">
               <div className="relative w-24 h-24 rounded-full overflow-hidden border-2 border-gray-200 group-hover:scale-110 transition-transform duration-500">
-                <Image src={`/scrap/Archive/flymediatech.com__our-services_web-development/assets/images/${p.image}`} alt={p.title} fill className="object-cover" />
+                <Image src={`/images/services/web-development/${p.image}`} alt={p.title} fill className="object-cover" />
               </div>
               <div className="space-y-3">
                 <h3 className="text-lg font-bold text-black tracking-wide group-hover:text-[#ff9900] transition-colors">{p.title}</h3>
@@ -204,7 +204,7 @@ const WebDevelopmentLastSection = () => {
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full aspect-[4/3] max-w-md">
               <Image
-                src="/scrap/Archive/flymediatech.com__our-services_web-development/assets/images/bestr-it.png"
+                src="/images/services/web-development/bestr-it.png"
                 alt="Web Development Usage"
                 fill
                 className="object-contain"
@@ -264,7 +264,7 @@ const WebDevelopmentLastSection = () => {
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full aspect-[4/3] max-w-md">
               <Image
-                src="/scrap/Archive/flymediatech.com__our-services_web-development/assets/images/content-1.png"
+                src="/images/services/web-development/content-1.png"
                 alt="When to get website developed"
                 fill
                 className="object-contain"

@@ -345,8 +345,13 @@ export function parseHtmlToElements(
      */
 
     if (innerContent !== undefined) {
+      const safeInnerContent =
+        tagName === "noscript"
+          ? innerContent.replace(/<iframe(?![^>]*\btitle=)([^>]*)>/gi, '<iframe title="Embedded content"$1>')
+          : innerContent;
+
       attrs.dangerouslySetInnerHTML = {
-        __html: innerContent,
+        __html: safeInnerContent,
       };
 
       elements.push(
@@ -715,6 +720,7 @@ export function GTMNoScript({
   return (
     <noscript>
       <iframe
+        title="Google Tag Manager"
         src={`https://www.googletagmanager.com/ns.html?id=${config.googleTagManagerId}`}
         height="0"
         width="0"

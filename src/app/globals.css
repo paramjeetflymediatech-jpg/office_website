@@ -80,3 +80,17 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #ff9900 rgba(0, 0, 0, 0.05);
 }
+
+@keyframes client-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-client-marquee {
+  animation: client-marquee 45s linear infinite;
+  will-change: transform;
+}

@@ -3,22 +3,25 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ChevronRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import ReviewsSection from "@/components/ReviewsSection";
-import SEOMonitor from "@/components/SEOMonitor";
-import ClientsSlider from "@/components/ClientsSlider";
-import IndustriesSection from "@/components/IndustriesSection";
-import FAQSection from "@/components/FAQSection";
-import ServicesGrid from "@/components/ServicesGrid";
 import TypewriterText from "@/components/TypewriterText";
-import ContactFormSection from "@/components/ContactFormSection";
+import LazyShowcaseVideo from "@/components/LazyShowcaseVideo";
+
+// Code-split below-the-fold client sections so initial mobile/desktop bundle stays small
+const ServicesGrid = dynamic(() => import("@/components/ServicesGrid"), { ssr: true });
+const ClientsSlider = dynamic(() => import("@/components/ClientsSlider"), { ssr: true });
+const ReviewsSection = dynamic(() => import("@/components/ReviewsSection"), { ssr: true });
+const SEOMonitor = dynamic(() => import("@/components/SEOMonitor"), { ssr: true });
+const IndustriesSection = dynamic(() => import("@/components/IndustriesSection"), { ssr: true });
+const FAQSection = dynamic(() => import("@/components/FAQSection"), { ssr: true });
+const ContactFormSection = dynamic(() => import("@/components/ContactFormSection"), { ssr: true });
 
 const SLIDING_TEXTS = ["Generate More Leads", "Generate More Revenue"];
 
 export default function Home() {
   const [textIndex, setTextIndex] = useState(0);
-  const [fade, setFade] = useState(true);
 
   // Mouse Tilt Logic
   const x = useMotionValue(0);
@@ -36,10 +39,8 @@ export default function Home() {
     const height = rect.height;
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
+    x.set(mouseX / width - 0.5);
+    y.set(mouseY / height - 0.5);
   };
 
   const handleMouseLeave = () => {
@@ -49,11 +50,7 @@ export default function Home() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFade(false);
-      setTimeout(() => {
-        setTextIndex((prev) => (prev + 1) % SLIDING_TEXTS.length);
-        setFade(true);
-      }, 500);
+      setTextIndex((prev) => (prev + 1) % SLIDING_TEXTS.length);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
@@ -61,14 +58,14 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#f1f1f1] font-sans overflow-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex  items-center pt-24 lg:pt-0 px-4 sm:px-6 lg:px-24 overflow-hidden">
-        {/* Decorative Background Patterns */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          {/* Authentic Grayscale Butterfly Pattern */}
-          <div className="absolute inset-0 opacity-[0.05] lg:opacity-[0.08] scale-110 pointer-events-none">
+      <section className="relative min-h-[80vh] flex items-center pt-16 lg:pt-0 px-4 sm:px-6 lg:px-24 overflow-hidden">
+        {/* Decorative Background Patterns (desktop only to keep mobile LCP fast) */}
+        <div className="hidden md:block absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute inset-0 opacity-[0.08] scale-110 pointer-events-none">
             <Image
-              src="/image.png"
-              alt="Background Pattern"
+              src="/hero-pattern.webp"
+              alt=""
+              aria-hidden="true"
               fill
               className="object-cover object-left"
               sizes="100vw"
@@ -77,26 +74,26 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 bg-img['/image.png'] lg:grid-cols-2 md:grid-cols-2 items-center relative z-10 w-full gap-8 lg:gap-0">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 md:grid-cols-2 items-center relative z-10 w-full gap-8 lg:gap-0">
           {/* Left Content */}
-          <div className=" text-center lg:text-left flex flex-col items-center lg:items-start order-1">
-            <h2 className="text-[#FA7E09] text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight flex justify-center lg:justify-start min-h-[1.2em]">
+          <div className="text-center lg:text-left flex flex-col items-center lg:items-start order-1">
+            <h2 className="text-[#C2410C] text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight flex justify-center lg:justify-start min-h-[1.2em]">
               <TypewriterText key={textIndex} text={SLIDING_TEXTS[textIndex]} speed={70} />
             </h2>
             <h1 className="text-[32px] md:text-[42px] font-bold text-[#000] leading-tight md:leading-[54px] max-w-3xl mt-2" style={{ fontFamily: '"Playfair Display", Sans-serif' }}>
               Your Trusted Digital Marketing &amp; Web Design Agency for Result-Oriented Solutions
             </h1>
-            <p className="text-gray-700 font-medium max-w-lg leading-relaxed pt-2 text-[16px]">
+            <p className="text-gray-800 font-medium max-w-lg leading-relaxed pt-2 text-[16px]">
               Make your business reach new heights of digital success through our comprehensive range of digital marketing solutions. From Social Media Marketing, SEO, and Content Writing to Website Design, Graphic design and a lot more, we cover all your digital marketing needs. Contact Us Today!
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 pt-4 w-full sm:w-auto">
-              <Link href="/about-us" className="group flex items-center justify-center gap-2 text-[#FA7E09] font-bold text-lg hover:text-black transition-colors w-full sm:w-auto">
+              <Link href="/about-us/" className="group flex items-center justify-center gap-2 text-[#B45309] font-bold text-lg hover:text-black transition-colors w-full sm:w-auto">
                 About Us
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
 
-              <Link href="/contact-us" className="bg-[#FA7E09] text-white font-bold px-8 sm:px-10 py-4 rounded-full flex items-center justify-center gap-3 text-lg shadow-xl shadow-[#ff9900]/20 hover:bg-[#FF9A3B] transition-all hover:scale-105 w-full sm:w-auto">
+              <Link href="/contact-us/" className="bg-[#FA7E09] text-black font-bold px-8 sm:px-10 py-4 rounded-full flex items-center justify-center gap-3 text-lg shadow-xl shadow-[#ff9900]/20 hover:bg-black hover:text-white transition-all hover:scale-105 w-full sm:w-auto">
                 Contact Us
                 <div className="flex gap-0.5">
                   <ChevronRight className="w-4 h-4" />
@@ -118,13 +115,13 @@ export default function Home() {
                 rotateY,
                 transformStyle: "preserve-3d",
               }}
-              className="relative w-full h-full lg:transform lg:translate-x-10  lg:scale-125"
+              className="relative w-full h-full lg:transform lg:translate-x-10 lg:scale-125"
             >
               <Image
                 src="/butrterfly.png"
                 alt="Monarch Butterfly"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 90vw, 50vw"
                 className="object-contain"
                 priority
               />
@@ -133,18 +130,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Video Reel Section - Contained */}
+      {/* Video Reel Section - Deferred until scrolled near viewport */}
       <section className="bg-white relative overflow-hidden mt-10 lg:mt-0 max-w-7xl mx-auto">
-        <video
-          src="/scrap/Archive/flymediatech.com_home/assets/videos/video_0.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
+        <LazyShowcaseVideo src="/videos/flymedia-showcase.mp4" />
+        <div className="absolute inset-0 bg-black/5 pointer-events-none"></div>
       </section>
 
       <ServicesGrid />
@@ -153,21 +142,17 @@ export default function Home() {
 
       <ReviewsSection />
 
-
       {/* SEO Services Section */}
       <section className="bg-[#fdf0e1] py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-20">
-
-            {/* Left: Monitor Display */}
-            <div className="relative order-1 lg:order-1">
+            <div className="relative order-1">
               <SEOMonitor />
             </div>
 
-            {/* Right: Content */}
-            <div className="space-y-8 order-2 lg:order-2 text-center lg:text-left">
+            <div className="space-y-8 order-2 text-center lg:text-left">
               <h2 className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold leading-[1.1] text-black flex flex-col items-center lg:items-start">
-                <span className="text-[#ff9900]">
+                <span className="text-[#C2410C]">
                   <TypewriterText text="Increased Reach" speed={80} />
                 </span>
                 <span>On Your Website</span>
@@ -179,8 +164,8 @@ export default function Home() {
               </p>
               <div className="pt-4 flex justify-center lg:justify-start">
                 <Link
-                  href="/contact-us"
-                  className="bg-[#ff9900] text-white font-bold px-10 py-4 rounded-full flex items-center gap-3 text-lg shadow-xl shadow-[#ff9900]/20 hover:bg-black transition-all hover:scale-105"
+                  href="/contact-us/"
+                  className="bg-[#ff9900] text-black font-bold px-10 py-4 rounded-full flex items-center gap-3 text-lg shadow-xl shadow-[#ff9900]/20 hover:bg-black hover:text-white transition-all hover:scale-105"
                 >
                   Contact Us
                   <div className="flex gap-0.5">
@@ -195,7 +180,6 @@ export default function Home() {
       </section>
 
       <IndustriesSection />
-
 
       <FAQSection />
 

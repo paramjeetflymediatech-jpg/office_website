@@ -230,11 +230,12 @@ export default function AustraliaAboutUs() {
       {/* Video Reel Section - Contained */}
       <section className="bg-white relative overflow-hidden mt-10 lg:mt-0 max-w-7xl mx-auto group">
         <video
-          src="/scrap/Archive/flymediatech.com_home/assets/videos/video_0.mp4"
+          src="/videos/flymedia-showcase.mp4"
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors pointer-events-none"></div>

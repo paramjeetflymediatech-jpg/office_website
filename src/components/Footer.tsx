@@ -1,8 +1,8 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { usePathname } from "next/navigation";
 import {
@@ -12,16 +12,71 @@ import {
   LOCATIONS
 } from "@/constants";
 
-const SocialIcon = ({ d, color, href }: { d: string; color: string; href: string }) => (
-  <Link href={href} target="_blank" rel="noopener noreferrer">
+const SocialIcon = ({ d, name, href }: { d: string; color?: string; name: string; href: string }) => (
+  <Link
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Follow Flymedia Technology on ${name}`}
+    className="text-white hover:text-[#ff9900] transition-colors"
+  >
     <svg
-      className="h-6 w-6 fill-current text-white transition-all cursor-pointer"
+      aria-hidden="true"
+      className="h-6 w-6 fill-current cursor-pointer"
       viewBox="0 0 24 24"
     >
       <path d={d} />
     </svg>
   </Link>
 );
+
+const FooterLocationMap = ({ title, address, mapUrl }: { title: string; address: string; mapUrl: string }) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center gap-3">
+        <MapPin size={24} fill="black" className="text-[#ff9900]" />
+        <h3 className="text-xl font-semibold">{title}</h3>
+      </div>
+      <p className="text-sm text-white/90 leading-snug font-medium min-h-[40px]">
+        {address}
+      </p>
+      <div className="relative h-48 w-full overflow-hidden border border-white/15 bg-zinc-900 shadow-2xl rounded-sm">
+        {loaded ? (
+          <iframe
+            title={`${title} Location Map`}
+            src={mapUrl}
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={true}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="opacity-95"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setLoaded(true)}
+            aria-label={`Load interactive Google Map for ${title}`}
+            className="w-full h-full flex flex-col items-center justify-center gap-3 p-4 text-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-black hover:from-zinc-800 hover:to-zinc-900 transition-colors cursor-pointer"
+          >
+            <div className="w-10 h-10 rounded-full bg-[#ff9900] text-black flex items-center justify-center shadow-lg">
+              <MapPin size={20} />
+            </div>
+            <div className="space-y-1">
+              <span className="block text-sm font-bold text-white">{title}</span>
+              <span className="inline-block text-xs font-semibold text-[#ffcc33] underline">
+                Click to Load Interactive Map
+              </span>
+            </div>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export default function Footer() {
   const pathname = usePathname();
@@ -130,58 +185,40 @@ export default function Footer() {
 
             {/* Badges */}
             <div className="flex gap-4 pt-2">
-              <Link href="https://www.google.com/partners/agency?id=6034178446" target="_blank" className="relative h-30 w-30  overflow-hidden shadow-xl">
+              <Link
+                href="https://www.google.com/partners/agency?id=6034178446"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Flymedia Technology Google Premier Partner Profile"
+                className="relative h-30 w-30 overflow-hidden shadow-xl"
+              >
                 <Image
                   src="/dropdown-icons/PremierBadge.webp"
                   alt="Google Partner"
                   fill
                   sizes="112px"
+                  loading="lazy"
                   className="object-contain"
                 />
               </Link>
-              {!isAustralia &&  (
-                <Link href="#" className="relative h-30 w-30">
+              {!isAustralia && (
+                <div className="relative h-30 w-30">
                   <Image
                     src="/dropdown-icons/pghoepwe.webp"
                     alt="PhonePe Partner"
                     fill
                     sizes="112px"
+                    loading="lazy"
                     className="object-contain"
                   />
-                </Link>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Locations Columns */}
+          {/* Locations Columns (click-to-load maps avoid 3x heavy Google Maps embeds on initial load) */}
           {LOCATIONS.map((loc, i) => (
-            <div key={i} className="space-y-5">
-              <div className="flex items-center gap-3 ">
-                <MapPin size={24} fill="black" className="text-[#ff9900]" />
-                <h3 className="text-xl font-semibold">{loc.title}</h3>
-              </div>
-              <p className="text-sm text-white/90 leading-snug font-medium min-h-[40px]">
-                {loc.address}
-              </p>
-              <div className="relative h-48 w-full  overflow-hidden border border-white/10 group cursor-pointer shadow-2xl">
-                <iframe
-                  src={loc.mapUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="transition-all duration-500 opacity-90"
-                />
-                <div className="absolute top-3 left-3 bg-white text-[#1a73e8] text-[11px] px-3 py-1.5 font-bold flex items-center gap-1.5 shadow-md transition-colors pointer-events-none">
-                  Maps
-                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+            <FooterLocationMap key={i} title={loc.title} address={loc.address} mapUrl={loc.mapUrl} />
           ))}
         </div>
 
@@ -189,7 +226,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12  border-white/10 ">
           {/* Quick Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-xl font-bold uppercase tracking-tight mb-8 border-l-4 border-[#ff9900] pl-4 leading-none">Quick Links</h4>
+            <h3 className="text-xl font-bold uppercase tracking-tight mb-8 border-l-4 border-[#ff9900] pl-4 leading-none">Quick Links</h3>
             <div className={`grid grid-cols-1 ${isAustralia || isCanada ? '' : 'md:grid-cols-2'} gap-x-8 gap-y-3.5 text-[12.4px] text-white font-medium`}>
               {quickLinks.map((link, i) => (
                 <Link key={i} href={link.href} className="transition-colors hover:text-[#ff9900]">
@@ -201,7 +238,7 @@ export default function Footer() {
 
           {/* Our Services */}
           <div className="lg:col-span-5">
-            <h4 className="text-xl font-bold uppercase tracking-tight mb-8 border-l-4 border-[#ff9900] pl-4 leading-none">Our Services</h4>
+            <h3 className="text-xl font-bold uppercase tracking-tight mb-8 border-l-4 border-[#ff9900] pl-4 leading-none">Our Services</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5 text-[12.4px] text-white font-medium">
               <div className="flex flex-col gap-3.5">
                 {services.slice(0, Math.ceil(services.length / 2)).map((link, i) => (
@@ -223,35 +260,37 @@ export default function Footer() {
           {/* CMS, Payments & Social */}
           <div className="lg:col-span-4 space-y-8">
             <div>
-              <h4 className="text-lg font-bold mb-6 flex items-center gap-2 uppercase tracking-wide">
+              <h3 className="text-lg font-bold mb-6 flex items-center gap-2 uppercase tracking-wide">
                 <span>CMS Platforms We Deal</span>
-              </h4>
+              </h3>
               <div className="relative h-8 w-full cursor-pointer">
                 <Image
                   src="/dropdown-icons/techs.webp"
                   alt="CMS Platforms"
                   fill
                   sizes="400px"
+                  loading="lazy"
                   className="object-contain object-left"
                 />
               </div>
             </div>
 
             <div>
-              <h4 className="text-lg font-bold mb-6 uppercase tracking-wide">Payment Gateways</h4>
+              <h3 className="text-lg font-bold mb-6 uppercase tracking-wide">Payment Gateways</h3>
               <div className="relative h-8 w-full  cursor-pointer">
                 <Image
                   src="/dropdown-icons/payments.webp"
                   alt="Payment Gateways"
                   fill
                   sizes="400px"
+                  loading="lazy"
                   className="object-contain object-left"
                 />
               </div>
             </div>
 
             <div className=" border-t border-white/5">
-              <h4 className="text-lg font-bold mb-6 uppercase tracking-wide">Follow / Contact Us</h4>
+              <h3 className="text-lg font-bold mb-6 uppercase tracking-wide">Follow / Contact Us</h3>
               <div className="flex gap-5">
                 {SOCIAL_LINKS.map(social => (
                   <SocialIcon key={social.name} {...social} />
@@ -261,14 +300,12 @@ export default function Footer() {
           </div>
         </div>
 
-
-
         {/* Copyright Bar */}
         <div className="mt-10 pt-5 border-t border-white/10 text-center max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[13px] font-semibold text-white ">
             Copyright © 2011 - 2026 Flymediatech.com. All Rights Reserved.
           </p>
-          <div className="flex flex-wrap justify-center gap-4 text-[13px] font-semibold text-white/70">
+          <div className="flex flex-wrap justify-center gap-4 text-[13px] font-semibold text-gray-300">
             <Link href="/pricing/" className="hover:text-[#ff9900] transition-colors">
               Pricing
             </Link>

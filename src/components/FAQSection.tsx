@@ -34,7 +34,7 @@ const FAQ_DATA = [
   },
   {
     question: "What digital marketing services do you offer (SEO, Google Ads, social media marketing, etc.)?",
-    answer: "At Flymedia Technology, the best digital marketing company in Ludhiana, you will be offered various services such as SEO, Google Ads and social media marketing. Our services not only ends here, in fact, we are also indulged in providing other services such as web design and web development in order to attract more customers."
+    answer: "At Flymedia Technology, the best digital marketing company in Ludhiana, you will be offered various services such as SEO, Google Ads and social media marketing. Our services do not end here—we also provide other services such as web design and web development in order to attract more customers."
   },
   {
     question: "How can SEO help my business grow online?",
@@ -46,7 +46,7 @@ const FAQ_DATA = [
   },
   {
     question: "Do you offer local SEO for small businesses in India, UK, Canada, or Australia?",
-    answer: "Certainly, we offer local SEO for small businesses in Indian, UK, Canada and Australia in an effective manner. We even have specific location pages such as a digital marketing agency in Sydney, in order to promote the particular services efficiently."
+    answer: "Certainly, we offer local SEO for small businesses in India, UK, Canada and Australia in an effective manner. We even have specific location pages such as a digital marketing agency in Sydney, in order to promote the particular services efficiently."
   },
   {
     question: "How do you measure and report marketing campaign performance?",

@@ -32,7 +32,7 @@ const SERVICES = [
     href: "/our-services/seo-marketing-services/"
   },
   {
-    title: "Google Adwords",
+    title: "Google Ads",
     description: "Speak your business to customers with creativity at its best.",
     icon: <FileCode2 className="w-12 h-12" />,
     image: "/uploads/2024/04/img04.jpg",
@@ -79,25 +79,25 @@ export default function ServicesGrid() {
   return (
     <section className="py-20 bg-[#F1F1F1] font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-black mb-6 leading-tight">
+        <h2 className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-black mb-6 leading-tight">
           Let Us Pave The Way To Your Brand's Success
-        </h1>
+        </h2>
         <p className="max-w-4xl mx-auto text-gray-700 text-sm md:text-base font-medium leading-relaxed mb-10">
           Committed to providing remarkable service to clients, the best digital marketing company in India is here to bring your vision to life and shape your digital destiny. With years of experience and expertise in digital marketing, we have helped countless clients realise the full potential of their business and attain the summit of success.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
           <Link
-            href="/contact-us"
-            className="bg-[#ff9900] text-white font-bold px-8 py-3.5 rounded-full flex items-center justify-center gap-3 hover:bg-black transition-all shadow-lg"
+            href="/contact-us/"
+            className="bg-[#ff9900] text-black font-bold px-8 py-3.5 rounded-full flex items-center justify-center gap-3 hover:bg-black hover:text-white transition-all shadow-lg"
           >
             Contact Us
             <ChevronsRight className="w-5 h-5" />
           </Link>
           
           <Link 
-            href="/summer-training" 
-            className="bg-gradient-to-r from-orange-600 to-yellow-600 hover:from-orange-500 hover:to-yellow-500 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition-all hover:shadow-[0_0_20px_rgba(216,27,96,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2 border border-pink-400/30"
+            href="/summer-training/" 
+            className="bg-gradient-to-r from-orange-700 to-amber-700 hover:from-orange-800 hover:to-amber-800 text-white font-bold px-8 py-3.5 rounded-full shadow-lg transition-all hover:shadow-[0_0_20px_rgba(216,27,96,0.3)] hover:-translate-y-0.5 flex items-center justify-center gap-2 border border-amber-500/30"
           >
             Join Summer Training 2026
           </Link>
@@ -150,7 +150,7 @@ export default function ServicesGrid() {
                 {/* Button */}
                 <Link
                   href={service.href}
-                  className="bg-black group-hover:bg-[#ff9900] text-white text-xs font-bold px-8 py-3 rounded-full flex items-center gap-2 border border-black group-hover:border-white transition-all duration-300"
+                  className="bg-black group-hover:bg-[#ff9900] text-white group-hover:text-black text-xs font-bold px-8 py-3 rounded-full flex items-center gap-2 border border-black group-hover:border-white transition-all duration-300"
                 >
                   Explore
                   <ChevronsRight className="w-4 h-4" />

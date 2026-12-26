@@ -133,7 +133,9 @@ export default function SidebarContactForm({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-4">
           <div>
+            <label htmlFor="sidebar-name" className="sr-only">Your Name</label>
             <input
+              id="sidebar-name"
               type="text"
               name="name"
               value={formData.name}
@@ -145,7 +147,9 @@ export default function SidebarContactForm({
             />
           </div>
           <div>
+            <label htmlFor="sidebar-email" className="sr-only">Email Address</label>
             <input
+              id="sidebar-email"
               type="email"
               name="email"
               value={formData.email}
@@ -157,7 +161,9 @@ export default function SidebarContactForm({
             />
           </div>
           <div>
+            <label htmlFor="sidebar-phone" className="sr-only">Phone Number</label>
             <input
+              id="sidebar-phone"
               type="tel"
               name="phone"
               value={formData.phone}
@@ -169,7 +175,9 @@ export default function SidebarContactForm({
             />
           </div>
           <div>
+            <label htmlFor="sidebar-message" className="sr-only">Message</label>
             <textarea
+              id="sidebar-message"
               name="message"
               value={formData.message}
               onChange={handleChange}
