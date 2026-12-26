@@ -53,6 +53,53 @@ export async function getBlogBySlug(slug: string) {
   }
 }
 
+export async function getRelatedBlogs(
+  excludeId: number,
+  region: string = 'global',
+  category?: string,
+  limit = 3
+) {
+  try {
+    await ensureBlogSchema();
+    const { Op } = await import('sequelize');
+    const baseWhere: any = {
+      id: { [Op.ne]: excludeId },
+      slug: { [Op.notLike]: '%dasd%' },
+      region,
+    };
+
+    let related: any[] = [];
+    if (category) {
+      related = await Blog.findAll({
+        where: { ...baseWhere, category },
+        order: [['createdAt', 'DESC']],
+        limit,
+        raw: true,
+      });
+    }
+
+    if (related.length < limit) {
+      const existingIds = [excludeId, ...related.map((b) => b.id)];
+      const extra = await Blog.findAll({
+        where: {
+          id: { [Op.notIn]: existingIds },
+          slug: { [Op.notLike]: '%dasd%' },
+          region,
+        },
+        order: [['createdAt', 'DESC']],
+        limit: limit - related.length,
+        raw: true,
+      });
+      related = [...related, ...extra];
+    }
+
+    return JSON.parse(JSON.stringify(related));
+  } catch (error) {
+    console.error('[BlogAction] Related Fetch Error:', error);
+    return [];
+  }
+}
+
 export async function getBlogById(id: number) {
   try {
     const blog = await Blog.findByPk(id, { raw: true });

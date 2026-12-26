@@ -15,7 +15,7 @@ export default function PaymentGateway() {
   };
 
   return (
-    <ServicePage {...data}>
+    <ServicePage {...data} showHero>
       <PaymentGatewaySection />
       <ContactFormSection />
     </ServicePage>

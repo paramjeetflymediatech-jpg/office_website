@@ -18,7 +18,7 @@ export default function WebBasedSoftwares() {
   };
 
   return (
-    <ServicePage {...data}>
+    <ServicePage {...data} showHero>
       <WebSoftwareSection />
       <ContactFormSection />
     </ServicePage>

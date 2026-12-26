@@ -21,11 +21,56 @@ const nextConfig: NextConfig = {
     proxyClientMaxBodySize: 50 * 1024 * 1024, // 50MB in bytes
   },
   trailingSlash: true,
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains; preload',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin',
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
         source: '/terms-conditons/',
         destination: '/terms-conditions/',
+        permanent: true,
+      },
+      {
+        source: '/our-services/',
+        destination: '/digital-marketing/',
+        permanent: true,
+      },
+      {
+        source: '/australia/',
+        destination: '/australia/about-us/',
+        permanent: true,
+      },
+      {
+        source: '/canada/blog/',
+        destination: '/blog/',
+        permanent: true,
+      },
+      {
+        source: '/canada/blog/:slug/',
+        destination: '/:slug/',
         permanent: true,
       },
       {

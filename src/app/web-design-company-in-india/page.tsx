@@ -306,7 +306,7 @@ export default function WebDesigningJalandhar() {
             </h2>
             <p className="text-gray-750 text-sm sm:text-base leading-relaxed font-semibold max-w-3xl mx-auto">
               If you are looking for web development professionals then we are here for you to get everything done with ease.
-              Our team is well-aware of the edge-cutting technologies which help your business to stay on the top. A qualified
+              Our team is well-aware of the cutting-edge technologies which help your business to stay on the top. A qualified
               team will give you the right assistance and implement the strategies which make your website proper.
             </p>
           </div>

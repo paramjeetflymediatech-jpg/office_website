@@ -13,9 +13,10 @@ interface ServicePageProps {
   folderName: string;
   children?: React.ReactNode;
   bgClass?: string;
+  showHero?: boolean;
 }
 
-export default function ServicePage({ title, h1, paragraphs, mainContent, images, folderName, children, bgClass = "bg-white" }: ServicePageProps) {
+export default function ServicePage({ title, h1, paragraphs, mainContent, images, folderName, children, bgClass = "bg-white", showHero = false }: ServicePageProps) {
   // Convert remote image URLs to local paths based on the folder name
   // Handle both provided names and the default image_N.png pattern
   const localImages = images.map((img, index) => {
@@ -27,7 +28,23 @@ export default function ServicePage({ title, h1, paragraphs, mainContent, images
 
   return (
     <main className={`min-h-screen ${bgClass} font-sans`}>
-      {/* Hero Section */}
+      {/* Semantic H1 Hero Banner (enabled for pages without their own H1) */}
+      {showHero && h1?.length > 0 && (
+        <section className="pt-12 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+          <h1
+            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-black leading-tight tracking-tight"
+          >
+            {h1.join(" ")}
+          </h1>
+          <div className="h-1.5 w-20 bg-[#ff9900] mx-auto mt-4 rounded-full" />
+          {paragraphs && paragraphs.length > 0 && (
+            <p className="mt-4 text-gray-700 text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-medium">
+              {paragraphs[0]}
+            </p>
+          )}
+        </section>
+      )}
      
 
       {/* Full Width Content Section */}

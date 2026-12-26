@@ -78,12 +78,12 @@ export default function BestDigitalMarketingVancouverPage() {
 
             {/* Left Column: Heading & Paragraph Copy */}
             <div className="lg:col-span-6 space-y-6 text-left order-1">
-              <h2
+              <h1
                 style={{ fontFamily: "'Playfair Display', serif" }}
                 className="text-3xl md:text-4xl lg:text-[42px] font-serif font-bold text-black leading-tight"
               >
                 SEO Marketing Services- Masters Of Every Channel
-              </h2>
+              </h1>
 
               <div className="space-y-4 text-gray-700 text-[15px] sm:text-base leading-relaxed">
                 <p>

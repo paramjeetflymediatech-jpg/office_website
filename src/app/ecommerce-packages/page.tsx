@@ -15,7 +15,7 @@ export default function EcommercePackages() {
   };
 
   return (
-    <ServicePage {...data} bgClass="bg-[#F1F1F1]">
+    <ServicePage {...data} bgClass="bg-[#F1F1F1]" showHero>
       <EcommercePackagesSection />
       <EcommercePricingTable />
       <EcommercePostPricingSection />

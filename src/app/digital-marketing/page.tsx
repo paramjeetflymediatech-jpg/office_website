@@ -10,6 +10,7 @@ export default function DigitalMarketing() {
       paragraphs={[]}
       folderName="flymediatech.com_home"
       images={["digital-consultancy-icon.png"]}
+      showHero
     >
       <DigitalMarketingSection />
       <SocialMediaPricingTable />

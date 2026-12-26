@@ -25,12 +25,12 @@ export default function LogoDesignSydney() {
       {/* 2. Headline & Pricing Table */}
       <section id="pricing-table" className="py-20 bg-[#F1F1F1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
-          <h2 
+          <h1 
             style={{ fontFamily: "'Playfair Display', serif" }}
             className="text-4xl md:text-5xl font-bold text-black mb-4 font-serif"
           >
-            Logo Design 
-          </h2>
+            Logo Design Sydney
+          </h1>
                   </div>
 
         {/* Premium Table Component */}

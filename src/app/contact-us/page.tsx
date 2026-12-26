@@ -74,7 +74,7 @@ export default function ContactUs() {
       </section>
       {/* text section */}
       <section className="py-15 px-4 md:px-8 bg-gray-100 text-center mx-auto">
-        <p className="text-gray-600 text-lg leading-relaxed mb-10 max-w-7xl mx-auto">Feel free to talk to our online representative at any time you please using our Live Chat system on our website or one of the below instant messaging programs. Please be patient while waiting for response. (24/7 Support!) Phone General Inquiries:</p>
+        <p className="text-gray-600 text-lg leading-relaxed mb-10 max-w-7xl mx-auto">Feel free to talk to our online representative at any time using our contact form below or by calling our India, Australia, or Canada office directly.</p>
       </section>
 
      <ContactSection />

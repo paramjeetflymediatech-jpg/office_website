@@ -15,7 +15,7 @@ export default function MobileAppsDevelopment() {
   };
 
   return (
-    <ServicePage {...data}>
+    <ServicePage {...data} showHero>
       <MobileAppsSection />
       <MobileAppCategoriesSection />
       <ContactFormSection />

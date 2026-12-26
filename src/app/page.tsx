@@ -12,6 +12,7 @@ import IndustriesSection from "@/components/IndustriesSection";
 import FAQSection from "@/components/FAQSection";
 import ServicesGrid from "@/components/ServicesGrid";
 import TypewriterText from "@/components/TypewriterText";
+import ContactFormSection from "@/components/ContactFormSection";
 
 const SLIDING_TEXTS = ["Generate More Leads", "Generate More Revenue"];
 
@@ -71,18 +72,19 @@ export default function Home() {
               fill
               className="object-cover object-left"
               sizes="100vw"
+              priority
             />
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 bg-img['/image.png'] lg:grid-cols-2 md:grid-cols-2 items-center relative z-10 w-full gap-12 lg:gap-0">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 bg-img['/image.png'] lg:grid-cols-2 md:grid-cols-2 items-center relative z-10 w-full gap-8 lg:gap-0">
           {/* Left Content */}
-          <div className=" text-center lg:text-left flex flex-col items-center lg:items-start order-2 md:order-1">
+          <div className=" text-center lg:text-left flex flex-col items-center lg:items-start order-1">
             <h2 className="text-[#FA7E09] text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-serif font-bold leading-tight flex justify-center lg:justify-start min-h-[1.2em]">
               <TypewriterText key={textIndex} text={SLIDING_TEXTS[textIndex]} speed={70} />
             </h2>
-            <h1 className="text-[32px] md:text-[42px] font-bold text-[#000] leading-tight md:leading-[56px] max-w-3xl mt-2" style={{ fontFamily: '"Playfair Display", Sans-serif' }}>
-              With Your Trusted Partner For Result-Oriented Digital Marketing Solutions
+            <h1 className="text-[32px] md:text-[42px] font-bold text-[#000] leading-tight md:leading-[54px] max-w-3xl mt-2" style={{ fontFamily: '"Playfair Display", Sans-serif' }}>
+              Your Trusted Digital Marketing &amp; Web Design Agency for Result-Oriented Solutions
             </h1>
             <p className="text-gray-700 font-medium max-w-lg leading-relaxed pt-2 text-[16px]">
               Make your business reach new heights of digital success through our comprehensive range of digital marketing solutions. From Social Media Marketing, SEO, and Content Writing to Website Design, Graphic design and a lot more, we cover all your digital marketing needs. Contact Us Today!
@@ -106,7 +108,7 @@ export default function Home() {
 
           {/* Right Image */}
           <div
-            className="relative h-[300px] sm:h-[450px] lg:h-[473px] flex items-center justify-center order-1 lg:order-2 w-full [perspective:1000px]"
+            className="relative h-[260px] sm:h-[420px] lg:h-[473px] flex items-center justify-center order-2 w-full [perspective:1000px]"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
@@ -139,6 +141,7 @@ export default function Home() {
           muted
           loop
           playsInline
+          preload="metadata"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
@@ -195,6 +198,8 @@ export default function Home() {
 
 
       <FAQSection />
+
+      <ContactFormSection />
     </main>
   );
 }

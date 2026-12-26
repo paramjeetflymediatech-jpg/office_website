@@ -353,7 +353,7 @@ export default function PayPerClick() {
   };
 
   return (
-    <ServicePage {...data} bgClass="bg-white">
+    <ServicePage {...data} bgClass="bg-white" showHero>
       <PPCHeroSection />
       <PPCExplanationSection />
       <PPCWhyChooseUsSection />

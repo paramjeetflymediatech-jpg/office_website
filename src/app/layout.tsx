@@ -11,8 +11,17 @@ import ClientLayout from "@/components/ClientLayout";
 import ClientSEO from "@/components/ClientSEO";
 import FloatingButtons from "@/components/FloatingButtons";
 
-import { getSEOConfig } from "@/app/actions/seo";
-import { PageSEO } from "@/models";
+import {
+  getCachedSEOConfig,
+  findPageSEOByPath,
+  findBlogSEOBySlug,
+  formatDynamicMetadata,
+  normalizeCanonicalUrl,
+  normalizeAssetUrl,
+  cleanMetaText,
+  getHreflangAlternates,
+  normalizePathname,
+} from "@/lib/seo-utils";
 
 import { headers } from "next/headers";
 
@@ -33,51 +42,9 @@ const playfair = Playfair_Display({
   subsets: ["latin"],
 });
 
-function formatDynamicMetadata(
-  path: string,
-  businessName = "Fly Media Technology"
-) {
-  if (!path || path === "/" || path === "/index") {
-    return {
-      title: `${businessName} | Result-Oriented Digital Marketing Solutions`,
-      description:
-        "Make your business reach new heights of digital success through our comprehensive range of digital marketing solutions including SEO, SMO, Web Design, and PPC.",
-    };
-  }
-
-  const cleanPath = path.replace(/^\/+|\/+$/g, "").split("?")[0];
-
-  const segments = cleanPath.split("/");
-
-  const lastSegment = segments[segments.length - 1];
-
-  let formattedTitle = lastSegment
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-  formattedTitle = formattedTitle
-    .replace(/\bSeo\b/g, "SEO")
-    .replace(/\bSmo\b/g, "SMO")
-    .replace(/\bPpc\b/g, "PPC")
-    .replace(/\bAi\b/g, "AI")
-    .replace(/\bSmm\b/g, "SMM");
-
-  return {
-    title: `${formattedTitle} | ${businessName}`,
-    description: `Expert ${formattedTitle} solutions by ${businessName}. Partner with our specialized team to accelerate your digital growth and maximize ROI.`,
-  };
-}
-
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+async function resolveRouteSEOContext() {
   const headersList = await headers();
-
   let pathname = headersList.get("x-pathname") || "/";
-
   if (!pathname || pathname === "" || pathname === "index") {
     pathname = "/";
   }
@@ -89,56 +56,25 @@ export default async function RootLayout({
     region = "australia";
   }
 
-  const config = await getSEOConfig(region);
+  const [config, pageSeo] = await Promise.all([
+    getCachedSEOConfig(region),
+    findPageSEOByPath(pathname),
+  ]);
 
-  const cleanTargetPath = pathname
-    .replace(/^\/+|\/+$/g, "")
-    .split("?")[0];
-
-  let pageSeo = null;
-
-  try {
-    const allPageSeos = await PageSEO.findAll({
-      raw: true,
-    });
-
-    pageSeo =
-      allPageSeos.find((item: any) => {
-        const cleanItemPath = (item.pageUrl || "")
-          .replace(/^\/+|\/+$/g, "")
-          .split("?")[0];
-
-        return cleanItemPath === cleanTargetPath;
-      }) || null;
-  } catch (e) {
-    console.error("Error fetching PageSEO in layout:", e);
-  }
-
-  // Blog SEO
   let blogSeo = null;
   const lastSegment = pathname.split("/").filter(Boolean).pop();
-
   if (!pageSeo && lastSegment) {
-    try {
-      const BlogModel = (await import("@/models")).Blog;
-      blogSeo = await BlogModel.findOne({
-        where: { slug: lastSegment },
-        raw: true,
-      });
-    } catch (e) {
-      // Safe fallback
-    }
+    blogSeo = await findBlogSEOBySlug(lastSegment);
   }
 
-  const businessName =
-    config?.businessName || "Fly Media Technology";
+  return { pathname, region, config, pageSeo, blogSeo };
+}
 
-  const dynamicSeo = formatDynamicMetadata(
-    pathname,
-    businessName
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const { pathname, region, config, pageSeo, blogSeo } = await resolveRouteSEOContext();
+  const businessName = config?.businessName || "Fly Media Technology";
+  const dynamicSeo = formatDynamicMetadata(pathname, businessName);
 
-  // Priority
   const finalTitle =
     pageSeo?.title ||
     blogSeo?.metaTitle ||
@@ -146,164 +82,110 @@ export default async function RootLayout({
     dynamicSeo.title;
 
   const finalDesc =
-    pageSeo?.description ||
-    blogSeo?.metaDescription ||
-    blogSeo?.excerpt ||
-    dynamicSeo.description;
+    cleanMetaText(
+      pageSeo?.description ||
+        blogSeo?.metaDescription ||
+        blogSeo?.excerpt ||
+        dynamicSeo.description,
+      160
+    ) || dynamicSeo.description;
 
   const finalKeywords =
     pageSeo?.keywords ||
     blogSeo?.keywords ||
     "digital marketing, SEO, SMO, website design, PPC, web development";
 
-  const finalCanonical =
-    pageSeo?.canonicalUrl ||
-    blogSeo?.canonicalUrl ||
-    `https://flymediatech.com${pathname}`;
+  const finalCanonical = normalizeCanonicalUrl(
+    pageSeo?.canonicalUrl || blogSeo?.canonicalUrl,
+    pathname
+  );
 
   const robotsValue =
     pageSeo?.metaRobots ||
     blogSeo?.metaRobots ||
     "index, follow";
+  const isNoIndex = robotsValue.toLowerCase().includes("noindex");
+  const isNoFollow = robotsValue.toLowerCase().includes("nofollow");
 
-  // FIX LOCALHOST ISSUE
-  let ogImage =
-    pageSeo?.ogImage ||
-    blogSeo?.ogImage ||
-    blogSeo?.image ||
-    "https://flymediatech.com/uploads/2024/03/logo_fly_media_technology1-1.png";
+  const ogImage = normalizeAssetUrl(
+    pageSeo?.ogImage || blogSeo?.ogImage || blogSeo?.image
+  );
 
-  // Convert localhost to live domain automatically
-  if (ogImage?.includes("localhost")) {
-    ogImage = ogImage.replace(
-      "http://localhost:3000",
-      "https://flymediatech.com"
-    );
-  }
+  const languages = getHreflangAlternates(pathname);
+  const ogLocale =
+    region === "canada" ? "en_CA" : region === "australia" ? "en_AU" : "en_IN";
+
+  return {
+    metadataBase: new URL("https://flymediatech.com"),
+    title: finalTitle,
+    description: finalDesc,
+    keywords: finalKeywords,
+    robots: {
+      index: !isNoIndex,
+      follow: !isNoFollow,
+      googleBot: {
+        index: !isNoIndex,
+        follow: !isNoFollow,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    alternates: {
+      canonical: finalCanonical,
+      ...(languages ? { languages } : {}),
+    },
+    verification: {
+      google: "A6y8CvpEQ9Tkn0I6JPDykgUl9e2vRCmBYZiHON-QEcw",
+    },
+    icons: {
+      icon: [
+        { url: "/logo.png", type: "image/png", sizes: "32x32" },
+        { url: "/favicon.ico" },
+      ],
+      apple: "/logo.png",
+    },
+    openGraph: {
+      title: pageSeo?.ogTitle || finalTitle,
+      description: cleanMetaText(pageSeo?.ogDescription || finalDesc, 160),
+      url: finalCanonical,
+      siteName: businessName,
+      locale: ogLocale,
+      type: normalizePathname(pathname) !== "/" && Boolean(blogSeo) ? "article" : "website",
+      images: ogImage ? [{ url: ogImage }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageSeo?.ogTitle || finalTitle,
+      description: cleanMetaText(pageSeo?.ogDescription || finalDesc, 160),
+      images: ogImage ? [ogImage] : [],
+    },
+  };
+}
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const { region, config, pageSeo, blogSeo } = await resolveRouteSEOContext();
+  const sampleTitle = `${blogSeo?.metaTitle || blogSeo?.title || ""}`;
+  const isHindiPost = /[\u0900-\u097F]{4,}/.test(sampleTitle);
+  const htmlLang = isHindiPost
+    ? "hi"
+    : region === "canada"
+      ? "en-CA"
+      : region === "australia"
+        ? "en-AU"
+        : "en-IN";
 
   return (
     <html
-      lang="en"
+      lang={htmlLang}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
       <head>
-        {/* BASIC SEO */}
-        <title>{finalTitle}</title>
-
-        <meta
-          name="description"
-          content={finalDesc}
-        />
-
-        <meta
-          name="keywords"
-          content={finalKeywords}
-        />
-
-        <meta
-          name="robots"
-          content={robotsValue}
-        />
-
-        <meta
-          name="googlebot"
-          content={`${robotsValue}, max-video-preview:-1, max-image-preview:large, max-snippet:-1`}
-        />
-
-        <link
-          rel="canonical"
-          href={finalCanonical}
-        />
-
-        <meta
-          name="google-site-verification"
-          content="A6y8CvpEQ9Tkn0I6JPDykgUl9e2vRCmBYZiHON-QEcw"
-        />
-
-        {/* OPEN GRAPH */}
-        <meta
-          property="og:title"
-          content={pageSeo?.ogTitle || finalTitle}
-        />
-
-        <meta
-          property="og:description"
-          content={
-            pageSeo?.ogDescription || finalDesc
-          }
-        />
-
-        <meta
-          property="og:url"
-          content={finalCanonical}
-        />
-
-        <meta
-          property="og:site_name"
-          content={businessName}
-        />
-
-        <meta
-          property="og:type"
-          content={
-            pathname.includes("/blog/")
-              ? "article"
-              : "website"
-          }
-        />
-
-        {ogImage && (
-          <meta
-            property="og:image"
-            content={ogImage}
-          />
-        )}
-
-        {/* TWITTER */}
-        <meta
-          name="twitter:card"
-          content="summary_large_image"
-        />
-
-        <meta
-          name="twitter:title"
-          content={pageSeo?.ogTitle || finalTitle}
-        />
-
-        <meta
-          name="twitter:description"
-          content={
-            pageSeo?.ogDescription || finalDesc
-          }
-        />
-
-        {ogImage && (
-          <meta
-            name="twitter:image"
-            content={ogImage}
-          />
-        )}
-
-        {/* FAVICON */}
-        <link
-          rel="icon"
-          href="/favicon.ico"
-        />
-
-        <link
-          rel="icon"
-          href="/uploads/2024/04/flyfav.png"
-          sizes="32x32"
-        />
-
-        <link
-          rel="apple-touch-icon"
-          href="/uploads/2024/04/flyfav.png"
-        />
-
-        {/* IMPORTANT */}
-        {/* KEEP ONLY HEAD CONTENT HERE */}
         <DynamicSEO
           config={config}
           pageSeo={pageSeo}

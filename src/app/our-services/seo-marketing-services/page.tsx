@@ -14,7 +14,7 @@ export default function SEOMarketing() {
   };
 
   return (
-    <ServicePage {...data}>
+    <ServicePage {...data} showHero>
       <SEOSection />
       <ContactFormSection />
     </ServicePage>

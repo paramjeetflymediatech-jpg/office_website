@@ -73,9 +73,9 @@ export default function NABHConsultants() {
 
           {/* Right Column: Title and Content (8Cols) */}
           <div className="lg:col-span-8 space-y-6">
-            <h2 className="text-3xl md:text-5xl font-serif font-black text-black tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-5xl font-serif font-black text-black tracking-tight leading-tight">
               NABH Consultants in Punjab, India
-            </h2>
+            </h1>
             <div className="h-1.5 w-16 bg-[#ff9900] rounded-full"></div>
 
             <div className="text-lg text-gray-600 leading-relaxed space-y-6 font-medium">

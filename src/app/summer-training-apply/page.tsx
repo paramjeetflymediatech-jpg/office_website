@@ -53,6 +53,9 @@ export default function SummerTrainingApplyPage() {
 
         {/* Right Side - Form */}
         <div className="lg:w-7/12 p-6 sm:p-10 lg:p-12 bg-white">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-gray-900 mb-6">
+            Apply for 30-Day IT Summer Training Program
+          </h1>
           <SummerTrainingForm />
         </div>
 

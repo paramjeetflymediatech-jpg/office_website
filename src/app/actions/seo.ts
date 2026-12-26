@@ -2,6 +2,7 @@
 
 import { SEOConfig, FAQ } from '@/models';
 import { revalidatePath } from 'next/cache';
+import { invalidateSeoCaches } from '@/lib/seo-utils';
 
 export async function getSEOConfig(region: string = 'global') {
   try {
@@ -56,6 +57,7 @@ export async function updateSEOConfig(formData: FormData) {
       await config.update(data);
     }
 
+    invalidateSeoCaches();
     revalidatePath('/');
     return { success: true };
   } catch (error) {

@@ -337,7 +337,7 @@ export default function AboutUs() {
             Get in touch
           </h2>
           <p className="text-gray-200 text-sm md:text-base leading-relaxed font-medium">
-            Feel free to talk to our online representative at any time you please using our Live Chat system on our website or one of the below instant messaging programs. Please be patient while waiting for response. (24/7 Support!) Phone General Inquiries:
+            Feel free to talk to our online representative at any time you please using our Live Chat system on our website or one of the instant messaging programs below. For general inquiries, reach out via our contact form or call +91-98884-84310.
           </p>
           <div className="pt-2">
             <Link

@@ -14,7 +14,7 @@ export default function SocialBrandingPackages() {
   };
 
   return (
-    <ServicePage {...data}>
+    <ServicePage {...data} showHero>
       {/* Section 2: Luxury Pricing Matrix */}
       <SocialBrandingPricing />
       {/* Section 4: Contact Form */}

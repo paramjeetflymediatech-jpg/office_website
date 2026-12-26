@@ -1,25 +1,23 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Phone, ChevronRight } from "lucide-react";
 import LocationPortfolio from "@/components/LocationPortfolio";
+import { getPortfolioItems } from "@/app/actions/portfolio";
 
-export default function CanadaPortfolioPage() {
-  React.useEffect(() => {
-    if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "manual";
-    }
-    window.scrollTo(0, 0);
+export const dynamic = "force-dynamic";
 
-    return () => {
-      if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
-        window.history.scrollRestoration = "auto";
-      }
-    };
-  }, []);
+export default async function CanadaPortfolioPage() {
+  const allItems = await getPortfolioItems();
+  const canadaItems = allItems
+    .filter((item: any) => (item.location || "australia").toLowerCase() === "canada")
+    .map((item: any) => ({
+      id: item.id,
+      title: item.title,
+      imageUrl: item.imageUrl,
+      category: item.category || "General",
+      location: item.location || "canada",
+    }));
 
   return (
     <main className="min-h-screen bg-gray-50 pb-20 font-sans text-black">
@@ -56,7 +54,7 @@ export default function CanadaPortfolioPage() {
       {/* Main Content Container */}
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 -mt-12 relative z-20">
         <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 min-h-[500px]">
-          <LocationPortfolio location="canada" />
+          <LocationPortfolio location="canada" initialItems={canadaItems} />
         </div>
       </div>
 

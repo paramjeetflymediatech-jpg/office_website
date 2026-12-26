@@ -82,10 +82,10 @@ export async function GET() {
 
     if (blogs.length > 0) {
       for (const blog of blogs) {
-        if (!blog.slug) continue;
+        if (!blog.slug || blog.slug.toLowerCase().includes('dasd')) continue;
         const blogPath = blog.region === 'australia'
-          ? `/australia/blog/${blog.slug}`
-          : `/blog/${blog.slug}`;
+          ? `/australia/${blog.slug}/`
+          : `/${blog.slug}/`;
         
         const cleanDesc = blog.excerpt 
           ? blog.excerpt.replace(/<[^>]*>?/gm, '').trim().slice(0, 120) + '...'

@@ -296,16 +296,27 @@ export function parseHtmlToElements(
     const innerContent = match[3];
 
     /**
-     * BLOCK SEO TAGS
+     * BLOCK SEO TAGS THAT ARE MANAGED BY NEXT METADATA API
      */
 
     const blockedTags = [
       "title",
-      
       "base",
     ];
 
     if (blockedTags.includes(tagName)) {
+      continue;
+    }
+
+    if (tagName === "link" && /\brel\s*=\s*["']?canonical["']?/i.test(attrStr)) {
+      continue;
+    }
+
+    if (
+      tagName === "meta" &&
+      (/\bname\s*=\s*["']?(description|keywords|robots|googlebot)["']?/i.test(attrStr) ||
+        /\bproperty\s*=\s*["']?og:/i.test(attrStr))
+    ) {
       continue;
     }
 
@@ -442,7 +453,11 @@ export default function DynamicSEO({
 
       url: "https://flymediatech.com",
 
-      logo: config.logoUrl,
+      logo:
+        config.logoUrl &&
+        !config.logoUrl.includes("/uploads/2024/03/logo_fly_media_technology1-1.png")
+          ? config.logoUrl
+          : "https://flymediatech.com/logo.png",
 
       contactPoint: {
         "@type": "ContactPoint",
@@ -492,14 +507,64 @@ export default function DynamicSEO({
     };
   }
 
+  const sanitizeJsonLd = (raw?: string | null): string | null => {
+    if (!raw || typeof raw !== "string") return null;
+    const trimmed = raw.trim();
+    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) {
+      // Ignore accidental HTML/noscript snippets placed inside schema fields
+      return null;
+    }
+    try {
+      const parsed = JSON.parse(trimmed);
+      const isFakeProductRating = (node: any): boolean => {
+        if (!node || typeof node !== "object") return false;
+        const typeStr = Array.isArray(node["@type"]) ? node["@type"].join(",") : String(node["@type"] || "");
+        const nameStr = String(node.name || "");
+        const ratingCount = String(node.aggregateRating?.reviewCount || node.aggregateRating?.ratingCount || "");
+        return (
+          typeStr.toLowerCase().includes("product") &&
+          /website\s*designing/i.test(nameStr) &&
+          ratingCount === "150"
+        );
+      };
+
+      const cleanNode = (node: any): any => {
+        if (Array.isArray(node)) {
+          return node.map(cleanNode).filter((item) => item && !isFakeProductRating(item));
+        }
+        if (node && typeof node === "object") {
+          if (isFakeProductRating(node)) return null;
+          const copy: Record<string, any> = {};
+          for (const [k, v] of Object.entries(node)) {
+            if (typeof v === "string" && v.includes("/uploads/2024/03/logo_fly_media_technology1-1.png")) {
+              copy[k] = v.replace(
+                /https?:\/\/[^/]*\/uploads\/2024\/03\/logo_fly_media_technology1-1\.png/gi,
+                "https://flymediatech.com/logo.png"
+              );
+            } else {
+              copy[k] = cleanNode(v);
+            }
+          }
+          return copy;
+        }
+        return node;
+      };
+
+      const cleaned = cleanNode(parsed);
+      if (!cleaned || (Array.isArray(cleaned) && cleaned.length === 0)) return null;
+      return JSON.stringify(cleaned).replace(/</g, "\\u003c");
+    } catch {
+      return null;
+    }
+  };
+
   const schemaToRender =
-    config.globalSchema ||
+    sanitizeJsonLd(config.globalSchema) ||
     (generatedSchema
-      ? JSON.stringify(generatedSchema)
+      ? JSON.stringify(generatedSchema).replace(/</g, "\\u003c")
       : null);
 
-  const pageSchema =
-    pageSeo?.customSchema;
+  const pageSchema = sanitizeJsonLd(pageSeo?.customSchema);
 
   return (
     <>

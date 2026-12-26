@@ -24,25 +24,27 @@ export default function FloatingButtons() {
   return (
     <>
       {/* Floating Call Button */}
-      <div className="fixed bottom-28 lg:bottom-10 right-4 lg:right-10 z-[9999]" style={{ zIndex: 9999 }}>
+      <div className="fixed bottom-20 lg:bottom-10 right-3 lg:right-10 z-[9999]" style={{ zIndex: 9999 }}>
         <Link
           href={`tel:${callNumber}`}
-          className="w-16 h-16 bg-[#ffcc33] rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform animate-bounce"
+          aria-label={`Call Flymedia Technology at ${callNumber}`}
+          className="w-12 h-12 lg:w-16 lg:h-16 bg-[#ffcc33] rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform animate-bounce"
         >
-          <svg viewBox="0 0 24 24" className="w-8 h-8 text-white fill-current">
+          <svg viewBox="0 0 24 24" className="w-6 h-6 lg:w-8 lg:h-8 text-white fill-current">
             <path d="M6.62 10.79c1.44 2.82 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
           </svg>
         </Link>
       </div>
 
       {/* WhatsApp Button */}
-      <div className="fixed bottom-8 lg:bottom-10 right-4 lg:right-auto lg:left-10 z-[9999]" style={{ zIndex: 9999 }}>
+      <div className="fixed bottom-4 lg:bottom-10 right-3 lg:right-auto lg:left-10 z-[9999]" style={{ zIndex: 9999 }}>
         <Link
           href="https://api.whatsapp.com/send?phone=919888484310&text=Hi Anuj"
           target="_blank"
-          className="flex items-center justify-center lg:justify-start gap-0 lg:gap-3 rounded-full bg-[#2db742] w-16 h-16 lg:w-auto lg:h-auto lg:px-6 lg:py-3 text-white shadow-2xl hover:scale-105 transition-transform"
+          aria-label="Chat with Flymedia Technology on WhatsApp"
+          className="flex items-center justify-center lg:justify-start gap-0 lg:gap-3 rounded-full bg-[#2db742] w-12 h-12 lg:w-auto lg:h-auto lg:px-6 lg:py-3 text-white shadow-2xl hover:scale-105 transition-transform"
         >
-          <div className="h-10 w-10 relative flex-shrink-0">
+          <div className="h-7 w-7 lg:h-10 lg:w-10 relative flex-shrink-0">
             <Image
               src="/dropdown-icons/whatsapp_logo.svg"
               alt="WhatsApp"

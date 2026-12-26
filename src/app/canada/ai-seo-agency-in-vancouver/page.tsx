@@ -108,12 +108,12 @@ export default function AISeoVancouverPage() {
 
             {/* Left Column (Desktop) / Second (Mobile): Heading & Paragraph Copy */}
             <div className="lg:col-span-6 space-y-6 text-left order-2 lg:order-1">
-              <h2
+              <h1
                 style={{ fontFamily: "'Playfair Display', serif" }}
                 className="text-3xl md:text-4xl lg:text-[42px] font-serif font-bold text-black leading-tight"
               >
-                Best Digital Marketing Agency in Vancouver
-              </h2>
+                AI SEO Agency in Vancouver — Best Digital Marketing Agency
+              </h1>
 
               <div className="space-y-4 text-gray-700 text-[15px] sm:text-base leading-relaxed">
                 <p>

@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface LocationPortfolioProps {
   location: "australia" | "india" | "canada";
+  initialItems?: PortfolioItem[];
 }
 
 interface PortfolioItem {
@@ -56,13 +57,19 @@ const CANADA_FALLBACKS: PortfolioItem[] = [
   { id: "ca-5", title: "Ontario FinTech", imageUrl: "/uploads/2024/05/singh-finance.png", category: "Web Design", location: "canada" },
 ];
 
-export default function LocationPortfolio({ location }: LocationPortfolioProps) {
+export default function LocationPortfolio({ location, initialItems }: LocationPortfolioProps) {
   const [mounted, setMounted] = useState(false);
-  const [items, setItems] = useState<PortfolioItem[]>([]);
-  const [filteredItems, setFilteredItems] = useState<PortfolioItem[]>([]);
-  const [categories, setCategories] = useState<string[]>(["All"]);
+  const [items, setItems] = useState<PortfolioItem[]>(initialItems || []);
+  const [filteredItems, setFilteredItems] = useState<PortfolioItem[]>(initialItems || []);
+  const [categories, setCategories] = useState<string[]>(() => {
+    if (!initialItems || initialItems.length === 0) return ["All"];
+    const uniq = Array.from(new Set(initialItems.map((i) => i.category)))
+      .filter((c) => c && c !== "All")
+      .sort((a, b) => a.localeCompare(b));
+    return ["All", ...uniq];
+  });
   const [activeCategory, setActiveCategory] = useState("All");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialItems || initialItems.length === 0);
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -137,6 +144,9 @@ export default function LocationPortfolio({ location }: LocationPortfolioProps) 
   }, [selectedImageIndex, filteredItems]);
 
   useEffect(() => {
+    if (initialItems && initialItems.length > 0) {
+      return;
+    }
     async function load() {
       try {
         const dbData = await getPortfolioItems();
@@ -185,7 +195,7 @@ export default function LocationPortfolio({ location }: LocationPortfolioProps) 
       }
     }
     load();
-  }, [location]);
+  }, [location, initialItems]);
 
   // Handle activeCategory change
   useEffect(() => {
