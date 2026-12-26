@@ -22,7 +22,7 @@ const OFFICES = [
         country: "Australia Office",
         city: "Sydney",
         address: "35 Edgewood Dr, Stanhope Gardens NSW 2768, Australia",
-        phone: "+61434500077",
+        phone: "+91-98884-84310",
         email: "anujguptaflymedia@gmail.com",
         email2: "anujgupta@flymediatech.com",
         mapUrl: "https://maps.google.com/maps?q=Flymedia%20Technology%20Australia&t=m&z=16&output=embed&iwloc=near",
@@ -32,7 +32,7 @@ const OFFICES = [
         country: "Canada Office",
         city: "Surrey (BC)",
         address: "7664 126a St, Surrey, BC V3W 4A9, Canada",
-        phone: "+1 236-885-5725",
+        phone: "+91-98884-84310",
         email: "anujguptaflymedia@gmail.com",
         email2: "anujgupta@flymediatech.com",
         mapUrl: "https://maps.google.com/maps?q=Flymedia%20Technology%20Canada&t=m&z=16&output=embed&iwloc=near",
@@ -127,12 +127,12 @@ export default function ContactUs() {
                                             </div>
                                             <span className="text-sm">{office.email}</span>
                                         </Link>
-                                        <Link href={`mailto:${office.email2}`} className="flex items-center gap-3 text-black font-semibold hover:text-[#ff9900] transition-colors group/link">
+                                        {/* <Link href={`mailto:${office.email2}`} className="flex items-center gap-3 text-black font-semibold hover:text-[#ff9900] transition-colors group/link">
                                             <div className="w-8 h-8 bg-gray-50 rounded-lg flex items-center justify-center group-hover/link:bg-[#ff9900]/10">
                                                 <Mail size={28} className="text-[#ff9900]" />
                                             </div>
                                             <span className="text-sm">{office.email2}</span>
-                                        </Link>
+                                        </Link> */}
                                     </div>
                                     <Link
                                         href={office.link}

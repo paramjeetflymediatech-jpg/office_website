@@ -83,17 +83,8 @@ export default function Footer() {
   const isAustralia = pathname === "/australia/about-us" || pathname?.startsWith("/australia");
   const isCanada = pathname === "/canada" || pathname?.startsWith("/canada");
 
-  const phone = isAustralia
-    ? "+61 434 500 077"
-    : isCanada
-      ? "+1 236-885-5725"
-      : "+91-98884-84310";
-
-  const phoneTel = isAustralia
-    ? "+61434500077"
-    : isCanada
-      ? "+12368855725"
-      : "+919888484310";
+  const phone = "+91-98884-84310";
+  const phoneTel = "+919888484310";
 
   const quickLinks = isAustralia
     ? [

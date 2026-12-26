@@ -10,16 +10,7 @@ export default function FloatingButtons() {
 
   if (isAdminOrLogin) return null;
 
-  let callNumber = "+919888484310";
-  // let whatsappNumber = "919888484310";
-
-  if (pathname?.startsWith("/canada")) {
-    callNumber = "+12368855725";
-    // whatsappNumber = "12368855725";
-  } else if (pathname?.startsWith("/australia")) {
-    callNumber = "+61434500077";
-    // whatsappNumber = "61434500077";
-  }
+  const callNumber = "+919888484310";
 
   return (
     <>

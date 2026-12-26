@@ -21,12 +21,6 @@ export default function Header() {
   const isCanada = pathname === "/canada" || pathname?.startsWith("/canada");
 
   const getPhoneNumber = () => {
-    if (isAustraliaAboutUs) {
-      return { href: "tel:+61434500077", label: "+61 434 500 077" };
-    }
-    if (isCanada) {
-      return { href: "tel:+12368855725", label: "+1 236-885-5725" };
-    }
     return { href: "tel:+919888484310", label: "+91-98884-84310" };
   };
 

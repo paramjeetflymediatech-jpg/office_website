@@ -15,7 +15,7 @@ const data = [{
 {
   country: "Canada",
   location: "Flymedia Technology Vancouver-best website designing & digital marketing company in Vancouver",
-  phone: "+1 236-885-5725",
+  phone: "+91-98884-84310",
   src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2332.4491551703877!2d-123.13593198830314!3d49.263810871270614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x548673e3e29e85b3%3A0xfaf424aa579c7ccd!2sFlymedia%20Technology%20%7C%20Google%20Ads%2C%20Website%20Design%2C%20Digital%20Marketing%20%26%20Local%20SEO%20Company%20Vancouver!5e1!3m2!1sen!2sin!4v1779854510642!5m2!1sen!2sin"
   ,
   title: "Flymedia Technology Hub",
@@ -24,7 +24,7 @@ const data = [{
 {
   country: "Canada",
   location: "Flymedia Technology Edmonton - Best Website Designing & Digital Marketing Company in Edmonton",
-  phone: "+18259627548",
+  phone: "+91-98884-84310",
   src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2130.8225901935875!2d-113.4700264!3d53.4042262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a01dd6dcc7164f%3A0x8093173ece885a53!2s%E2%9C%85%20Flymedia%20Technology%20Edmonton%20-%20Best%20Website%20Designing%20%26%20Digital%20Marketing%20Company%20in%20Edmonton!5e1!3m2!1sen!2sin!4v1779797354104!5m2!1sen!2sin"
   ,
   title: "Flymedia Technology Hub",
@@ -33,7 +33,7 @@ const data = [{
 {
   country: "Australia",
   location: "35 Edgewood Dr, Stanhope Gardens NSW 2768, Australia",
-  phone: "+61-434981208",
+  phone: "+91-98884-84310",
   src: "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5946.148829505313!2d150.926344!3d-33.714622000000006!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b129fb448ec1d89%3A0x3083b3846d4adb9b!2sFlymedia%20Technology%20Australia!5e1!3m2!1sen!2sus!4v1779854932915!5m2!1sen!2sus"
   ,
   title: "Flymedia Technology Hub",
@@ -171,7 +171,7 @@ export default function ContactFormSection() {
                         <path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z"></path>
                       </svg>
                     </span>
-                    <a href={`tel:${contact.phone}`} className="text-gray-700 font-medium text-sm sm:text-base hover:text-[#FA7E09] transition-colors leading-relaxed">
+                    <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="text-gray-700 font-medium text-sm sm:text-base hover:text-[#FA7E09] transition-colors leading-relaxed">
                       {contact.phone}
                     </a>
                   </div>
@@ -193,7 +193,7 @@ export default function ContactFormSection() {
                         anujguptaflymedia@gmail.com
                       </a>
                     </div>
-                    <div className="flex items-center gap-3">
+                    {/* <div className="flex items-center gap-3">
                       <span className="text-[#FA7E09] w-5 h-5 shrink-0">
                         <svg aria-hidden="true" className="fill-[#FA7E09] w-5 h-5" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
                           <path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"></path>
@@ -202,7 +202,7 @@ export default function ContactFormSection() {
                       <a href="mailto:anujgupta@flymediatech.com" className="text-gray-700 font-medium text-sm sm:text-base hover:text-[#FA7E09] transition-colors leading-relaxed">
                         anujgupta@flymediatech.com
                       </a>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>

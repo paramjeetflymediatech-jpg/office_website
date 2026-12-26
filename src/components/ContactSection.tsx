@@ -21,17 +21,8 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
       ? "7664 126a St, Surrey, BC V3W 4A9, Canada"
       : "Plot no, 20, Vishal Nagar Ext, opposite Kashish Cafe, Ludhiana, Punjab 141001";
 
-  const phone = isAustralia
-    ? "+61 434 500 077"
-    : isCanada
-      ? "+1 236-885-5725"
-      : "+91-98884-84310";
-
-  const phoneTel = isAustralia
-    ? "+61434500077"
-    : isCanada
-      ? "+12368855725"
-      : "+919888484310";
+  const phone = "+91-98884-84310";
+  const phoneTel = "+919888484310";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -170,7 +161,7 @@ export default function ContactSection({ className = "" }: ContactSectionProps) 
                   <div>
                     <h4 className="text-sm font-black text-gray-400 tracking-widest mb-1">Email Address</h4>
                     <p className="text-black font-semibold">anujguptaflymedia@gmail.com</p>
-                    <p className="text-black font-semibold">anujgupta@flymediatech.com</p>
+                    {/* <p className="text-black font-semibold">anujgupta@flymediatech.com</p> */}
                   </div>
                 </div>
               </div>
