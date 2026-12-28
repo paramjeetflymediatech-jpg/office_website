@@ -36,12 +36,16 @@ export default function CanadaWebDesignPage() {
     <main className="min-h-screen bg-[#F1F1F1] font-sans  text-black">
 
       {/* 1. Hero Title Banner */}
-      <section className="relative w-full h-[220px] sm:h-[280px] bg-cover bg-center bg-fixed bg-no-repeat flex items-center justify-center overflow-hidden"
-        style={{
-          backgroundImage: `url('/sdlhfds.webp')`
-        }}
-      >
-        <div className="absolute inset-0 bg-black/60 z-0" />
+      <section className="relative w-full h-[220px] sm:h-[280px] flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+        <Image
+          src="/images/canada-web-design/hero-banner.webp"
+          alt="Web Designing Agency in Canada"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55 z-0" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <div className="bg-black/50 backdrop-blur-md border border-white/10 px-8 py-5 rounded-xl shadow-2xl inline-block">
@@ -66,13 +70,13 @@ export default function CanadaWebDesignPage() {
 
             {/* Left Column: Image Illustration */}
             <div className="lg:col-span-6 flex justify-center order-2 lg:order-1">
-              <div className="relative w-full aspect-[5/3] max-w-[560px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden">
+              <div className="relative w-full aspect-[16/9] max-w-[560px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden rounded-2xl shadow-sm">
                 <Image
-                  src="/uploads/2024/05/canadadesign.png"
-                  alt="Web Designing"
+                  src="/images/canada-web-design/digital-success.webp"
+                  alt="Web Designing in Canada - Digital Success"
                   fill
+                  sizes="(max-width: 1024px) 100vw, 560px"
                   className="object-cover"
-                  unoptimized
                   priority
                 />
               </div>
@@ -133,13 +137,14 @@ export default function CanadaWebDesignPage() {
 
             {/* Right Column: Image Illustration */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full aspect-[4/5] max-w-[460px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden">
+              <div className="relative w-full aspect-[3/4] max-w-[460px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden rounded-2xl shadow-sm">
                 <Image
-                  src="/uploads/2024/05/gdfgdfgs.png"
-                  alt="Creating An Excellent Experience - Web Designing"
+                  src="/images/canada-web-design/excellent-experience.webp"
+                  alt="Creating An Excellent Experience - Web Designing in Canada"
                   fill
-                  className="object-contain"
-                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  loading="lazy"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -164,13 +169,14 @@ export default function CanadaWebDesignPage() {
 
             {/* Left Column: Image Illustration */}
             <div className="lg:col-span-6 flex justify-center order-2 lg:order-1">
-              <div className="relative w-full aspect-[1/1] max-w-[460px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden">
+              <div className="relative w-full aspect-[1/1] max-w-[460px] transform hover:scale-102 transition-transform duration-500 ease-out overflow-hidden rounded-2xl shadow-sm">
                 <Image
-                  src="/uploads/2024/05/fsdfasdfsda.png"
-                  alt="Craft An Invincible Online Presence - Web Designing"
+                  src="/images/canada-web-design/online-presence.webp"
+                  alt="Craft An Invincible Online Presence - Web Designing in Canada"
                   fill
-                  className="object-contain"
-                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  loading="lazy"
+                  className="object-cover"
                 />
               </div>
             </div>
