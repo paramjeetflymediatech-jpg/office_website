@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { sendEmail, getAdminSummerTrainingHtml, getSummerTrainingAutoReplyHtml } from '@/lib/email';
+import {
+  sendEmail,
+  getFromHeader,
+  getAdminSummerTrainingHtml,
+  getSummerTrainingAutoReplyHtml,
+} from '@/lib/email';
 import { revalidatePath } from 'next/cache';
 import ContactQuery from '@/models/ContactQuery';
 import { extractClientIp, verifyTurnstileToken } from '@/lib/turnstile';
@@ -57,25 +62,42 @@ export async function POST(request: Request) {
     const replySubject = 'Application Received - Flymedia Summer Training';
     const replyText = `Hi ${name}, we have received your application for Summer Training in ${course}. Our team will contact you shortly.`;
 
-    // 3. Fire emails in the background - DO NOT await them to keep form submission instantly fast
-    const adminEmailTo = process.env.ADMIN_EMAIL || 'anujguptaflymedia@gmail.com';
+    // 3. Send emails and await delivery so SMTP failures are logged and surfaced
+    const adminEmailTo =
+      process.env.ADMIN_EMAIL?.trim() || 'anujguptaflymedia@gmail.com';
 
-    sendEmail({
-      to: adminEmailTo,
-      subject: adminSubject,
-      text: adminText,
-      html: adminMailHtml,
-      from: `"Summer Training Form" <${process.env.EMAIL_USER}>`,
-      replyTo: email,
-    }).catch((err) => console.error('Admin email error:', err));
+    const [adminResult, autoReplyResult] = await Promise.allSettled([
+      sendEmail({
+        to: adminEmailTo,
+        subject: adminSubject,
+        text: adminText,
+        html: adminMailHtml,
+        from: getFromHeader('Summer Training Form'),
+        replyTo: email,
+      }),
+      sendEmail({
+        to: email,
+        subject: replySubject,
+        text: replyText,
+        html: autoReplyHtml,
+        from: getFromHeader('Flymedia Technology'),
+      }),
+    ]);
 
-    sendEmail({
-      to: email,
-      subject: replySubject,
-      text: replyText,
-      html: autoReplyHtml,
-      from: `"Flymedia Technology" <${process.env.EMAIL_USER}>`,
-    }).catch((err) => console.error('Auto-reply email error:', err));
+    if (autoReplyResult.status === 'rejected') {
+      console.error('Auto-reply email error:', autoReplyResult.reason);
+    }
+
+    if (adminResult.status === 'rejected') {
+      console.error('Admin email error:', adminResult.reason);
+      return NextResponse.json(
+        {
+          error:
+            'Your application was saved, but the notification email could not be sent. Please try again or call us directly.',
+        },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json(
       { message: 'Application submitted successfully! We will get back to you soon.' },

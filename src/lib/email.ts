@@ -1,18 +1,58 @@
 import nodemailer from 'nodemailer';
-import dotenv from 'dotenv'
-dotenv.config()
+import dotenv from 'dotenv';
+import path from 'path';
+import fs from 'fs';
 
+let envLoaded = false;
 
-// Configure SMTP transporter using environment variables
-const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-  port: parseInt(process.env.EMAIL_PORT || '587'),
-  secure: process.env.EMAIL_PORT === '465',
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+function ensureEnvLoaded() {
+  if (envLoaded) return;
+  envLoaded = true;
+  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) return;
+
+  for (const fileName of ['.env.local', '.env']) {
+    const filePath = path.join(process.cwd(), fileName);
+    if (fs.existsSync(filePath)) {
+      dotenv.config({ path: filePath, override: false });
+    }
+  }
+}
+
+function getEmailConfig() {
+  ensureEnvLoaded();
+
+  const host = process.env.EMAIL_HOST?.trim() || 'smtp.gmail.com';
+  const port = Number(process.env.EMAIL_PORT?.trim() || '587') || 587;
+  const user = process.env.EMAIL_USER?.trim() || '';
+  const pass = process.env.EMAIL_PASS?.trim() || '';
+  const fromAddress = process.env.EMAIL_FROM?.trim() || user;
+
+  if (!user || !pass) {
+    throw new Error(
+      'Email credentials (EMAIL_USER / EMAIL_PASS) are not configured.'
+    );
+  }
+
+  if (!fromAddress) {
+    throw new Error('Sender email address (EMAIL_FROM / EMAIL_USER) is missing.');
+  }
+
+  return {
+    host,
+    port,
+    secure: port === 465,
+    user,
+    pass,
+    fromAddress,
+  };
+}
+
+export function getFromHeader(displayName = 'Flymedia Technology'): string {
+  ensureEnvLoaded();
+  const fromAddress =
+    process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER?.trim() || '';
+  return fromAddress ? `"${displayName}" <${fromAddress}>` : '';
+}
 
 export interface SendEmailOptions {
   to: string | string[];
@@ -27,11 +67,15 @@ export interface SendEmailOptions {
  * Utility function to send an email.
  * Supports multiple recipients (as array of strings or comma-separated string).
  */
-export async function sendEmail({ to, subject, text, html, from, replyTo }: SendEmailOptions) {
-  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-    console.warn('Email credentials not configured — email sending skipped.');
-    return null;
-  }
+export async function sendEmail({
+  to,
+  subject,
+  text,
+  html,
+  from,
+  replyTo,
+}: SendEmailOptions) {
+  const config = getEmailConfig();
 
   // Parse recipients
   let recipientsList: string[] = [];
@@ -48,19 +92,59 @@ export async function sendEmail({ to, subject, text, html, from, replyTo }: Send
     throw new Error('No recipients provided.');
   }
 
-  const sendPromises = recipientsList.map((recipient) => {
-    const mailOptions = {
-      from: from || `"Flymedia Technology" <${process.env.EMAIL_USER}>`,
-      to: recipient,
-      replyTo,
-      subject,
-      text,
-      html,
-    };
-    return transporter.sendMail(mailOptions);
+  const transporter = nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    auth: {
+      user: config.user,
+      pass: config.pass,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 
-  return Promise.all(sendPromises);
+  const sender =
+    from && !from.includes('<undefined>') && !from.includes('<>')
+      ? from
+      : `"Flymedia Technology" <${config.fromAddress}>`;
+
+  try {
+    const results = await Promise.all(
+      recipientsList.map(async (recipient) => {
+        const info = await transporter.sendMail({
+          from: sender,
+          to: recipient,
+          replyTo,
+          subject,
+          text,
+          html,
+        });
+
+        if (Array.isArray(info.rejected) && info.rejected.length > 0) {
+          throw new Error(
+            `SMTP rejected recipient(s): ${info.rejected.join(', ')}`
+          );
+        }
+
+        return info;
+      })
+    );
+
+    return results;
+  } catch (err: any) {
+    console.error('SMTP sendEmail failed:', {
+      host: config.host,
+      port: config.port,
+      secure: config.secure,
+      message: err?.message,
+      code: err?.code,
+      responseCode: err?.responseCode,
+      command: err?.command,
+    });
+    throw err;
+  }
 }
 
 /**

@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { sendEmail, getAdminContactEmailHtml, getContactAutoReplyHtml } from '@/lib/email';
+import {
+  sendEmail,
+  getFromHeader,
+  getAdminContactEmailHtml,
+  getContactAutoReplyHtml,
+} from '@/lib/email';
 import { revalidatePath } from 'next/cache';
 import ContactQuery from '@/models/ContactQuery';
 import axios from 'axios';
@@ -55,6 +60,7 @@ export async function POST(request: Request) {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${process.env.CRM_API_KEY}`,
           },
+          timeout: 5000,
         });
       } else {
         console.warn('CRM_API_URL is not configured — CRM post skipped.');
@@ -76,27 +82,43 @@ export async function POST(request: Request) {
     const replySubject = 'Enquiry Received - Flymedia Technology';
     const replyText = `Hi ${name}, we have received your enquiry and our team will contact you shortly.`;
 
-    // 3. Fire emails in the background — no await, respond instantly
-    const adminEmailTo = process.env.ADMIN_EMAIL || 'anujguptaflymedia@gmail.com';
+    // 3. Send emails and await delivery so SMTP failures are logged and surfaced
+    const adminEmailTo =
+      process.env.ADMIN_EMAIL?.trim() || 'anujguptaflymedia@gmail.com';
 
-    sendEmail({
-      to: adminEmailTo,
-      subject: adminSubject,
-      text: adminText,
-      html: adminMailHtml,
-      from: `"Contact Form" <${process.env.EMAIL_USER}>`,
-      replyTo: email,
-    }).catch((err) => console.error('Admin email error:', err));
+    const [adminResult, autoReplyResult] = await Promise.allSettled([
+      sendEmail({
+        to: adminEmailTo,
+        subject: adminSubject,
+        text: adminText,
+        html: adminMailHtml,
+        from: getFromHeader('Contact Form'),
+        replyTo: email,
+      }),
+      sendEmail({
+        to: email,
+        subject: replySubject,
+        text: replyText,
+        html: autoReplyHtml,
+        from: getFromHeader('Flymedia Technology'),
+      }),
+    ]);
 
-    sendEmail({
-      to: email,
-      subject: replySubject,
-      text: replyText,
-      html: autoReplyHtml,
-      from: `"Flymedia Technology" <${process.env.EMAIL_USER}>`,
-    }).catch((err) => console.error('Auto-reply email error:', err));
+    if (autoReplyResult.status === 'rejected') {
+      console.error('Auto-reply email error:', autoReplyResult.reason);
+    }
 
-    // Respond immediately without waiting for SMTP
+    if (adminResult.status === 'rejected') {
+      console.error('Admin email error:', adminResult.reason);
+      return NextResponse.json(
+        {
+          error:
+            'Your enquiry was saved, but the notification email could not be sent. Please try again or call us directly.',
+        },
+        { status: 500 }
+      );
+    }
+
     return NextResponse.json(
       { message: 'Thank you for your message. We will get back to you soon!' },
       { status: 200 }
